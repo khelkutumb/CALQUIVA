@@ -18,5 +18,15 @@ npm run test
 npm run build
 ```
 
-## Project status
-Initial application scaffold is being established. Calculator formulas and UI should be covered by unit tests before release.
+## Current implementation
+- Searchable calculator directory with category filters and responsive layouts.
+- Calculator pages for percentage, discount, average, ratio, profit/loss, markup, reverse percentage, percentage change, EMI, simple and compound interest, GST, SIP, lump sum, inflation, CGPA-to-percentage using a user-supplied multiplier, attendance, marks percentage, weighted average, profit margin, commission, break-even, power, square root, logarithm, factorial, sine, temperature, length, weight, fuel cost and bill splitting.
+- Formula explanations, validation, result details, reset controls, related links, page metadata, sitemap and robots.txt.
+- About, Contact, Privacy, Terms and Disclaimer pages.
+- CI runs typecheck, unit tests and production build.
+
+## Not yet implemented
+Date and time calculators, advanced scientific expression parsing, broader unit-conversion directions, tax estimation, electricity/water bills, account UI and authentication integration, production domain setup, analytics and ad integrations. Do not present these as available until implemented and tested.
+
+## Development
+Run `npm install`, then `npm run dev`. Before merging, run `npm run typecheck`, `npm test` and `npm run build`.

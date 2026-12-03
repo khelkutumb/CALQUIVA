@@ -298,7 +298,7 @@ a,button,input{transition:color .18s ease,background-color .18s ease,border-colo
   .content-page{padding:25px 18px 0}
   .content-page .site-footer{margin-inline:-18px;padding-inline:18px}
 }
-@media(max-width:390px){
+@media(max-width:360px){
   .directory-list{grid-template-columns:1fr}
   .directory-card{min-height:145px}
   .calculator-form{grid-template-columns:1fr}

@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
-  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
-  Calculator, CalendarDays, Check, ChevronLeft, ChevronRight, Command,
+  ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
+  Calculator, CalendarDays, Check, ChevronLeft, ChevronRight,
   Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, Sparkles, Sun, TrendingUp, Wallet, X
+  SlidersHorizontal, Sun, TrendingUp, Wallet, X
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 
@@ -183,7 +183,6 @@ function CalculatorPage(){
   const run=()=>runWith(values)
   const reset=()=>{const initial=Object.fromEntries(definition.fields.map(f=>[f.key,f.defaultValue]));setValues(initial);setResult(null);setError('');setScenarioTouched(false)}
   const copyResult=async()=>{if(!result)return;try{await navigator.clipboard.writeText(definition.title+': '+displayResult(definition.slug,result));setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{setError('Copy is unavailable in this browser. You can select the result text instead.')}}
-  const isMoney=moneySlugs.has(definition.slug)
   return <main className="calculator-page">
     <Seo title={definition.title+' — Free Online Calculator | CALQUIVA'} description={definition.description+' See the formula, understand the assumptions and calculate instantly with CALQUIVA.'}/>
     <div className="calculator-breadcrumb"><Link to="/#calculators"><ArrowLeft size={15}/> All calculators</Link><span>/</span><span>{definition.category}</span></div>
@@ -201,7 +200,7 @@ function CalculatorPage(){
 
       <section className="result-surface" aria-live="polite">
         <div className="result-top"><span className="surface-overline">{scenarioTouched?'LIVE SCENARIO':'YOUR RESULT'}</span><span className="result-status"><i/> {result?'Calculated':'Ready'}</span></div>
-        {result?<><div className="result-name">{result.label??'Calculated result'}</div><strong className="result-figure">{displayResult(definition.slug,result)}</strong><div className="result-divider"/><div className="result-details">{result.details?.length?result.details.map(detail=><div key={detail}><Check size={15}/><span>{detail}</span></div>):<p>Calculated from the values you entered.</p>}</div><button className="copy-button" type="button" onClick={copyResult}><Copy size={15}/>{copied?'Copied':'Copy result'}</button></>:<div className="result-empty"><div className="result-symbol"><Calculator size={25}/></div><h3>Your answer<br/>starts here.</h3><p>Enter your values, then calculate. We’ll show the result and the details behind it.</p></div>}
+        {result?<><div className="result-name">{result.label??'Calculated result'}</div><strong className="result-figure">{displayResult(definition.slug,result)}</strong><div className="result-divider"/><div className="result-details">{result.details?.length?result.details.map(detail=><div key={detail}><Check size={15}/><span>{detail}</span></div>):<p>Calculated from the values you entered.</p>}</div><div className="result-inputs"><span>VALUES USED</span>{definition.fields.map(field=><div key={field.key}><small>{field.label}</small><strong>{field.label.includes('₹')?'₹':''}{values[field.key]??field.defaultValue}{field.label.includes('(%)')?'%':''}</strong></div>)}</div><button className="copy-button" type="button" onClick={copyResult}><Copy size={15}/>{copied?'Copied':'Copy result'}</button></>:<div className="result-empty"><div className="result-symbol"><Calculator size={25}/></div><h3>Your answer<br/>starts here.</h3><p>Enter your values, then calculate. We’ll show the result and the details behind it.</p></div>}
         {error&&<p className="error-message" role="alert">{error}</p>}
         <div className="result-footnote"><ShieldCheck size={14}/> Calculated on this device. Your inputs stay in this browser.</div>
       </section>

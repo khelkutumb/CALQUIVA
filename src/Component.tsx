@@ -48,13 +48,22 @@ void main(){
   gl_FragColor=vec4(color.rgb,alpha);
 }`
 
-function makeLabel(gl: any, text: string, color: string, font: string) {
+function makeCardTexture(gl:any,item:GalleryItem,index:number,font:string){
   const canvas=document.createElement('canvas')
+  canvas.width=800;canvas.height=600
   const ctx=canvas.getContext('2d')!
-  canvas.width=512; canvas.height=72
-  ctx.font=font; ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle'
-  ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillText(text,256,36,480)
-  const texture=new Texture(gl,{generateMipmaps:false}); texture.image=canvas
+  const tones=['#e8e8e8','#dcdcdc','#f0f0f0','#d2d2d2','#e3e3e3']
+  ctx.fillStyle=tones[index%tones.length];ctx.fillRect(0,0,800,600)
+  ctx.strokeStyle='#c4c4c4';ctx.lineWidth=2
+  for(let n=-600;n<1200;n+=90){ctx.beginPath();ctx.moveTo(n,600);ctx.lineTo(n+520,0);ctx.stroke()}
+  ctx.fillStyle='#fff';ctx.strokeStyle='#111';ctx.lineWidth=3
+  ctx.beginPath();ctx.arc(400,245,148,0,Math.PI*2);ctx.fill();ctx.stroke()
+  const initials=item.text.split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()
+  ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font='700 112px Inter,Arial,sans-serif';ctx.fillText(initials,400,250)
+  ctx.font=font;ctx.fillText(item.text,400,505,730)
+  ctx.strokeStyle='#777';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(70,70);ctx.lineTo(210,70);ctx.moveTo(70,95);ctx.lineTo(160,95);ctx.stroke()
+  const texture=new Texture(gl,{generateMipmaps:false});texture.image=canvas
   return texture
 }
 
@@ -123,8 +132,6 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
           m.width=cardW+gap; m.x=m.width*i
           m.mesh.scale.set(cardW,cardH,1)
           m.mesh.program.uniforms.uPlaneSizes.value=[cardW,cardH]
-          m.label.scale.set(cardW*.82,.28,1)
-          m.label.position.y=-cardH*.58
         })
         ;(scene as any).__viewport={w,h,vw,vh,cardW,cardH}
       }

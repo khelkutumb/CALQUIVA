@@ -1,102 +1,48 @@
 # CALQUIVA Design System
 
-## Product and visual direction
-CALQUIVA is a task-first calculator product. Its interface should make it quick to find a tool, enter values, understand the result and inspect the formula.
+## Product architecture
+CALQUIVA is a task-first calculator platform. The site architecture uses one consistent brand system with two distinct calculator families:
 
-**Visual language:** editorial precision in strict monochrome. White and paper-grey surfaces, black ink, clear borders, sharp rectangular geometry, restrained depth and purposeful motion. Light mode is the default; dark mode uses the same semantic roles.
+- **Set A — Everyday & study:** percentage, discount, average, ratio, marks percentage, attendance and other quick education/everyday tools. Prioritise fast scanning, compact inputs and a clear single result.
+- **Set B — Money & business:** EMI, SIP, GST, compound interest, profit margin, break-even and related tools. Prioritise structured inputs, assumptions, result breakdowns and formula visibility.
 
-## Design principles
-- Use distinct card patterns for different jobs: featured discovery cards, compact calculator cards, input field cards, result panels, benefit cards and related-tool cards.
-- Do not repeat the same icon-heading-description card for unrelated content.
-- Keep copy concise: action labels, short descriptions and only useful helper text.
-- Make the primary action visually dominant; secondary and icon-only actions must remain clearly distinct.
-- Inputs have persistent visible labels. Errors are plain-language, associated with the affected controls and announced.
-- Keep calculator output, units, assumptions and formulas legible.
-- Use sliders only where the calculator has a defensible bounded range.
-- Keep the full calculator workflow available without an account.
-- Preserve keyboard operation, visible focus, touch-friendly targets and reduced-motion support.
+Scientific, conversion, date/time, household and other tools remain available in the searchable directory and use the most suitable calculator form pattern. The two sets are discovery pathways, not restrictions on access.
 
-## Tokens
+## Visual direction
+Acid neo-brutalism, adapted for a calculation product:
+- Paper background: `#F8F4E8`
+- Ink and borders: `#09090B`
+- Acid accent: `#D2E823`
+- White/paper cards, 2px ink borders, 8–16px radii.
+- Dela Gothic One for display headings; Space Grotesk for interface/body; IBM Plex Mono for formulas and numeric metadata.
+- Hard offset shadows only; no blurred shadows, glass cards or decorative gradients.
+- Noise texture is restrained to the hero background and must not reduce text clarity.
+- Light mode is the default; dark mode maps the same semantic roles.
 
-### Semantic colour tokens
-| Token | Light | Dark | Purpose |
-|---|---|---|---|
-| `--page` | `#f2f2f2` | `#111111` | Page background |
-| `--paper` | `#ffffff` | `#1c1c1c` | Main surfaces |
-| `--paper-2` | `#e9e9e9` | `#282828` | Secondary surface |
-| `--ink` | `#111111` | `#f5f5f5` | Primary text/action |
-| `--muted` | `#555555` | `#c5c5c5` | Supporting text |
-| `--quiet` | `#707070` | `#a2a2a2` | Low-priority metadata |
-| `--line` | `#d8d8d8` | `#3a3a3a` | Dividers |
-| `--line-strong` | `#a6a6a6` | `#666666` | Control/card borders |
-| `--accent` | `#111111` | `#ffffff` | Active/primary |
-| `--night` | `#101010` | `#080808` | High-contrast surface |
+## Page architecture
+1. Sticky compact navigation with brand, primary page links, theme toggle and mobile menu.
+2. Hero with concise value proposition and a working percentage quick-calculator panel.
+3. Two calculator-family cards with direct links to representative tools. No testimonial carousel, fanned portrait deck or previous/next carousel controls.
+4. Searchable, filterable directory containing every calculator.
+5. Short trust/benefit section and legal/support footer.
+6. Individual calculator pages with breadcrumb, title, concise description, input panel, result panel, formula, assumptions and related tools.
 
-No gradients, glass effects, decorative colour accents or rounded card corners.
+## Components and behaviour
+- **Family card:** distinct editorial panel for each calculator set; Set A uses the paper treatment, Set B uses an ink treatment with acid highlights.
+- **Calculator link card:** full-card link, visible title, concise description and clear directional affordance.
+- **Input fields:** persistent labels, 2px ink outlines, visible focus, suitable input modes and linked error messages.
+- **Result panel:** high-contrast ink surface, large acid result, breakdown and copy action when useful.
+- **Actions:** only include actions that perform a useful task. No decorative previous/next controls.
+- **Search and category filters:** retain keyboard access, clear selected state and touch-friendly hit areas.
+- **Forms:** calculator inputs and calculation/reset/copy actions only where relevant.
 
-### Typography
-- Display and headings: Sora, with clear size and weight steps.
-- Interface/body: Inter.
-- Numeric and formula details: IBM Plex Mono.
-- Use tabular numerals for changing values; reserve monospace for numbers, formulas and compact metadata.
-
-### Geometry and spacing
-- Cards and controls use square corners.
-- 4px spacing base: 4, 8, 12, 16, 20, 24, 32px.
-- Borders define card boundaries; soft offset shadows are used only for elevation, never hard block shadows.
-- Content width and grid density adapt to the available viewport.
-
-## Components
-
-### Buttons
-- **Primary:** solid black, white label, action icon on the trailing edge.
-- **Secondary:** white/paper fill with strong border.
-- **Ghost/icon:** transparent at rest, gains a clear surface on hover/focus.
-- **Destructive/error:** explicit text and error treatment; never colour alone.
-- States: default, hover, focus-visible, active, disabled and loading where asynchronous work exists.
-- Minimum touch target: 44px.
-
-### Cards
-- **Featured tool:** larger dark card, category metadata, clear title, short description and explicit open action.
-- **Directory tool:** bordered white card, icon tile, title, two-line description and bottom action row. Three columns wide, two on tablet, one on narrow phones.
-- **Benefit:** compact explanatory card with one icon, heading and one sentence.
-- **Input field:** inset bordered field group with persistent label, value control and optional range control.
-- **Result:** high-contrast black panel with a large value, supporting breakdown, input recap and copy action.
-- **Formula:** paper panel with formula and a concise assumptions note.
-- **Related tool:** compact bordered action card.
-
-### Controls
-- Search: full-width bordered control with visible search affordance and a clear action.
-- Category filters: rectangular segmented buttons with a distinct selected state and `aria-pressed`.
-- Numeric inputs: persistent labels, clear focus border, tabular numerals, appropriate mobile input mode.
-- Range inputs: show current value in the paired field; only present where a useful range is defined.
-- Errors: linked with `aria-describedby`, marked with `aria-invalid`, and announced with an alert region.
-- Results: announce the updated primary value through a concise status region.
-
-## Layout patterns
-- Home: compact hero with live percentage example; horizontal featured-tool rail; searchable category groups; calculator cards; short benefit cards.
-- Calculator: breadcrumb; title and concise description; two-column input/result workspace on wide screens; stacked cards on mobile; formula and related-tool cards below.
-- Content pages: narrow reading measure and simple footer.
-
-## Motion
-- 150–220ms transitions for control and card feedback.
-- Small lift and border/background change for interactive cards.
-- Result value gets a restrained entrance only when it changes.
-- Horizontal carousel uses native touch scrolling and scroll snap.
-- Respect `prefers-reduced-motion`; no decorative looping motion.
-
-## Accessibility and responsive behavior
-- Visible focus indicator with adequate contrast.
-- All icon-only controls have accessible names.
-- Labels remain visible after entry; placeholders are not labels.
-- Error text is associated with fields and is not conveyed by colour alone.
-- Keyboard, touch and screen-reader flows are supported.
-- Layout reflows without horizontal page scrolling down to 320px.
-- Touch controls have at least 44px targets.
-- Test 320px, 390px, 720px, 980px and wide desktop widths, including 200% zoom.
-
-## Content voice
-Short, useful, neutral. Prefer labels like “Calculate”, “Reset”, “Copy result” and “Open calculator”. Avoid redundant eyebrow labels, repeated claims, long card descriptions and filler text.
+## Motion and accessibility
+- Use cubic-bezier `(.16, 1, .3, 1)` for short interaction feedback.
+- Buttons press physically: small translation and reduced hard shadow; hover is not required to understand an action.
+- No continuous marquee, floating cards, glitching body copy or custom cursor; they distract from calculation and can impair touch devices.
+- Under `prefers-reduced-motion`, remove movement and preserve the same readable content and controls.
+- Keep visible focus, semantic headings, field labels, error associations, sufficient contrast and touch targets.
+- Reflow at 390px and below; prevent page-level horizontal overflow. Directory grids reduce from three columns to two, then one on very narrow screens.
 
 ## Quality gate
-A change is not complete until typecheck, tests and production build pass, and the deployed version is checked at desktop and mobile sizes. If a real browser capture is unavailable, state that visual QA remains outstanding rather than claiming it passed.
+Do not mark the redesign complete until typecheck, tests and production build pass, then inspect the deployed home page and representative calculator pages at desktop and mobile widths. Report any remaining visual or functional gaps accurately.

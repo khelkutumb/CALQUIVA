@@ -41,7 +41,7 @@ function CalculatorPage() {
       if (name.includes('emi')) answer=calculateEmi(a,b,c)
       else if (name.includes('discount')) answer=discountPrice(a,b)
       else if (name.includes('percentage') || name.includes('marks')) answer=percentage(a,b)
-      else answer=a+b
+      else throw new Error('This calculator is being built. Please choose Percentage, Discount or EMI for now.')
       setResult(answer); setError('')
     } catch(e) { setResult(null); setError(e instanceof Error ? e.message : 'Please check your inputs.') }
   }

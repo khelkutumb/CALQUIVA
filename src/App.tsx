@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
-  Calculator, Check, ChevronLeft, ChevronRight,
+  Calculator, Check,
   Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
   SlidersHorizontal, Sun, TrendingUp, Wallet, X, HeartPulse, BriefcaseBusiness, Clock3
 } from 'lucide-react'
@@ -86,25 +86,16 @@ function QuickPercent() {
   </div>
 }
 
-function ToolSlide({item}:{item:typeof calculators[number]}) {
-  const Icon=iconFor(item.slug)
-  return <Link className={item.slug==='emi'?'tool-slide tool-slide-featured':'tool-slide'} to={'/calculator/'+item.slug}>
-    <div className="slide-meta"><span>{item.category}</span>{item.slug==='emi'&&<span>FEATURED</span>}</div>
-    <div className="slide-icon"><Icon size={22}/></div>
-    <div className="slide-content"><h3>{item.title}</h3><p>{item.description}</p></div>
-    <span className="slide-action">Open calculator <ArrowUpRight size={16}/></span>
-  </Link>
-}
-
 function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
-  const railRef=useRef<HTMLDivElement>(null)
-  const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter((c):c is typeof calculators[number]=>Boolean(c))
-  const visible=useMemo(()=>calculators.filter(c=>(category!=='All'||query.trim()!==''||!popularSlugs.includes(c.slug))&&(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
+  const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const grouped=categories.slice(1).map(name=>({name,items:visible.filter(c=>c.category===name)})).filter(g=>g.items.length)
-  const showFeatured=category==='All'&&!query.trim()
-  const slide=(direction:number)=>railRef.current?.scrollBy({left:direction*320,behavior:'smooth'})
+  const showPaths=category==='All'&&!query.trim()
+  const pathSets=[
+    {id:'everyday',number:'01',title:'Everyday & study',description:'Fast answers for maths, schoolwork and daily decisions.',tone:'light',slugs:['percentage','discount','average','ratio','marks-percentage','attendance']},
+    {id:'money',number:'02',title:'Money & business',description:'Plan payments, estimate returns and understand business numbers.',tone:'dark',slugs:['emi','sip','gst','compound-interest','profit-margin','break-even']}
+  ]
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
@@ -119,14 +110,17 @@ function Home() {
         
       </section>
 
-      {showFeatured&&<section className="popular-section">
-        <div className="section-topline"><div><h2>Popular calculators</h2></div><div className="rail-controls"><button onClick={()=>slide(-1)} aria-label="Previous calculators"><ChevronLeft size={19}/></button><button onClick={()=>slide(1)} aria-label="Next calculators"><ChevronRight size={19}/></button></div></div>
-        <div className="tool-rail" ref={railRef} aria-label="Popular calculators">{popular.map(item=><ToolSlide key={item.slug} item={item}/>)}</div>
-        <div className="rail-hint"><span>SWIPE OR SCROLL TO EXPLORE</span><span className="rail-line"/></div>
+      {showPaths&&<section className="calculator-paths" aria-labelledby="calculator-paths-title">
+        <div className="paths-heading"><span className="section-kicker">CHOOSE YOUR WORKFLOW</span><h2 id="calculator-paths-title">Start with the kind of number.</h2></div>
+        <div className="path-grid">{pathSets.map(set=><article className={'path-card path-card-'+set.tone} key={set.id}>
+          <div className="path-card-top"><span>{set.number} / CALCULATOR SET</span><span className="path-mark">{set.id==='everyday'?'A':'B'}</span></div>
+          <h3>{set.title}</h3><p>{set.description}</p>
+          <div className="path-tools">{set.slugs.map(slug=>{const item=calculators.find(c=>c.slug===slug);if(!item)return null;const Icon=iconFor(item.slug);return <Link key={slug} to={'/calculator/'+slug} className="path-tool"><span className="path-tool-icon"><Icon size={16}/></span><span>{item.title}</span><ArrowUpRight size={16}/></Link>})}</div>
+        </article>)}</div>
       </section>}
 
       <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><h2>Find a calculator</h2></div><div className="tool-count"><strong>{visible.length+(category==='All'&&!query.trim()?popular.length:0)}</strong><span>unique tools available</span></div></div>
+        <div className="directory-heading"><div><h2>Find a calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>unique tools available</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
         <div className="category-strip" aria-label="Filter by category">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'category-tab active':'category-tab'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         {grouped.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="directory-groups">{grouped.map(group=><section className="directory-group" key={group.name}><div className="directory-group-head"><h3>{group.name}</h3><span>{group.items.length.toString().padStart(2,'0')} tools</span></div><div className="directory-list">{group.items.map(item=>{const Icon=iconFor(item.slug);return <Link className="directory-card" key={item.slug} to={'/calculator/'+item.slug}><span className="directory-card-top"><span className="directory-row-icon"><Icon size={18}/></span><ArrowUpRight size={18} className="directory-arrow"/></span><span className="directory-row-main"><strong>{item.title}</strong><small>{item.description}</small></span><span className="directory-card-action">Open calculator <ArrowRight size={14}/></span></Link>})}</div></section>)}</div>}

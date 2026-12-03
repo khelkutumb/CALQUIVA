@@ -314,3 +314,11 @@ a,button,input{transition:color .18s ease,background-color .18s ease,border-colo
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Final interaction-state pass */
+button{cursor:pointer}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.directory-card:active{transform:scale(.99)}
+.category-tab:focus-visible,.icon-button:focus-visible,.rail-controls button:focus-visible,.reset-button:focus-visible,.copy-button:focus-visible,.calculate-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.quick-input input:focus-visible{outline:none}

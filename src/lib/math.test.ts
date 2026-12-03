@@ -42,4 +42,6 @@ describe('education and conversions',()=>{
   it('splits a bill evenly',()=>expect(run('bill-split',{total:2400,people:4,tip:0}).value).toBe(600))
   it('calculates factorial',()=>expect(run('factorial',{value:5}).value).toBe(120))
   it('rejects invalid logarithm base',()=>expect(()=>run('logarithm',{value:10,base:1})).toThrow())
+  it('calculates date difference in days',()=>expect(run('date-difference',{startDate:Date.parse('2026-01-01T00:00:00Z'),endDate:Date.parse('2026-01-11T00:00:00Z')}).value).toBe(10))
+  it('estimates electricity charges from entered tariff',()=>expect(run('electricity-bill',{units:100,rate:7,fixed:50}).value).toBe(750))
 })

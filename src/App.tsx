@@ -91,7 +91,7 @@ function ToolSlide({item,index}:{item:typeof calculators[number];index:number}) 
     <div className="slide-icon"><Icon size={22}/></div>
     <div className="slide-content"><h3>{item.title}</h3><p>{item.description}</p></div>
     <span className="slide-action">Explore calculator <ArrowUpRight size={16}/></span>
-    {index===0&&<span className="slide-orbit" aria-hidden="true"><span>₹</span><i/><b/></span>}
+    <span className="slide-corner-mark" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
   </Link>
 }
 
@@ -100,7 +100,7 @@ function Home() {
   const [category,setCategory]=useState('All')
   const railRef=useRef<HTMLDivElement>(null)
   const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter((c):c is typeof calculators[number]=>Boolean(c))
-  const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
+  const visible=useMemo(()=>calculators.filter(c=>(category!=='All'||query.trim()!==''||!popularSlugs.includes(c.slug))&&(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const grouped=categories.slice(1).map(name=>({name,items:visible.filter(c=>c.category===name)})).filter(g=>g.items.length)
   const slide=(direction:number)=>railRef.current?.scrollBy({left:direction*320,behavior:'smooth'})
   return <>
@@ -124,7 +124,7 @@ function Home() {
       </section>
 
       <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><span className="section-overline">THE FULL TOOLKIT</span><h2>Find the right tool.</h2><p>Search by task, or browse a category. Every calculator has its own purpose and explanation.</p></div><div className="tool-count"><strong>{visible.length}</strong><span>tools available</span></div></div>
+        <div className="directory-heading"><div><span className="section-overline">THE FULL TOOLKIT</span><h2>Find the right tool.</h2><p>Search by task, or browse a category. Every calculator has its own purpose and explanation.</p></div><div className="tool-count"><strong>{visible.length+(category==='All'&&!query.trim()?popular.length:0)}</strong><span>unique tools available</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
         <div className="category-strip" aria-label="Filter by category">{categories.map(c=><button key={c} className={category===c?'category-tab active':'category-tab'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         {grouped.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="directory-groups">{grouped.map(group=><section className="directory-group" key={group.name}><div className="directory-group-head"><h3>{group.name}</h3><span>{group.items.length.toString().padStart(2,'0')} tools</span></div><div className="directory-list">{group.items.map(item=>{const Icon=iconFor(item.slug);return <Link className="directory-row" key={item.slug} to={'/calculator/'+item.slug}><span className="directory-row-icon"><Icon size={17}/></span><span className="directory-row-main"><strong>{item.title}</strong><small>{item.description}</small></span><ArrowUpRight size={17} className="directory-arrow"/></Link>})}</div></section>)}</div>}

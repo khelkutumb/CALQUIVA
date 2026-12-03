@@ -337,3 +337,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
   .directory-row-main small{font-size:11px}
   .benefit-card p{font-size:12px}
 }
+
+/* Browser-capture fixes */
+a{color:inherit;text-decoration:none}
+.tool-rail{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth}

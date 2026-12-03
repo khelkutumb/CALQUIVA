@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
   Calculator, Check,
@@ -8,6 +8,7 @@ import {
   SlidersHorizontal, Sun, TrendingUp, Wallet, X, HeartPulse, BriefcaseBusiness, Clock3
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
+import { CircularGallery } from './Component'
 
 function Seo({ title, description }: { title: string; description: string }) {
   const location = useLocation()
@@ -69,6 +70,14 @@ const iconFor = (slug:string) => {
   return Calculator
 }
 
+function calculatorArtwork(title:string,index:number){
+  const initials=title.split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()
+  const tones=['#e8e8e8','#dcdcdc','#f0f0f0','#d2d2d2','#e3e3e3']
+  const bg=tones[index%tones.length]
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="'+bg+'"/><path d="M0 470 800 160M0 550 800 240" stroke="#c4c4c4" stroke-width="2"/><circle cx="400" cy="270" r="150" fill="#fff" stroke="#111" stroke-width="3"/><text x="400" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="700" fill="#111">'+initials+'</text><path d="M70 70h140M70 95h90M590 500h140" stroke="#777" stroke-width="5"/></svg>'
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+}
+
 function QuickPercent() {
   const [amount,setAmount]=useState('2500')
   const [rate,setRate]=useState('18')
@@ -88,8 +97,10 @@ function QuickPercent() {
 function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
+  const navigate=useNavigate()
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
-  const grouped=categories.slice(1).map(name=>({name,items:visible.filter(c=>c.category===name)})).filter(g=>g.items.length)
+  const galleryItems=useMemo(()=>visible.map((item,index)=>({image:calculatorArtwork(item.title,calculators.findIndex(c=>c.slug===item.slug)),text:item.title,href:'/calculator/'+item.slug})),[visible])
+  const openGalleryItem=(index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)}
   const showSets=category==='All'&&!query.trim()
   const calculatorSets=[{id:'quick',title:'Everyday & study',description:'Quick answers for everyday maths and learning.',slugs:['percentage','discount','average','ratio','marks-percentage','attendance']},{id:'money',title:'Money & business',description:'Understand payments, savings, tax and business performance.',slugs:['emi','sip','gst','compound-interest','profit-margin','break-even']}]
   return <>
@@ -116,8 +127,8 @@ function Home() {
       <section className="directory-section" id="calculators">
         <div className="directory-heading"><div><h2>Find a calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>unique tools available</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
-        <div className="category-strip" aria-label="Filter by category">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'category-tab active':'category-tab'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-        {grouped.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="directory-groups">{grouped.map(group=><section className="directory-group" key={group.name}><div className="directory-group-head"><h3>{group.name}</h3><span>{group.items.length.toString().padStart(2,'0')} tools</span></div><div className="directory-list">{group.items.map(item=>{const Icon=iconFor(item.slug);return <Link className="directory-card" key={item.slug} to={'/calculator/'+item.slug}><span className="directory-card-top"><span className="directory-row-icon"><Icon size={18}/></span><ArrowUpRight size={18} className="directory-arrow"/></span><span className="directory-row-main"><strong>{item.title}</strong><small>{item.description}</small></span><span className="directory-card-action">Open calculator <ArrowRight size={14}/></span></Link>})}</div></section>)}</div>}
+        <div className="gallery-category-filter" aria-label="Filter calculators">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'gallery-filter active':'gallery-filter'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
+        {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems} bend={2.15} borderRadius={0.045} textColor="#111111" font="600 22px Inter, sans-serif" scrollEase={0.055} scrollSpeed={1.7} onItemClick={openGalleryItem}/></div>}
       </section>
 
       <section className="difference-section" id="why-calquiva">

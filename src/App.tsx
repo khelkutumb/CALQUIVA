@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, Route, Routes, useParams } from 'react-router-dom'
-import { ArrowRight, Calculator, ChevronDown, Command, Menu, Moon, Search, Sun } from 'lucide-react'
+import { ArrowRight, Calculator, Command, Menu, Moon, Search, Sun } from 'lucide-react'
 import { calculateEmi, discountPrice, percentage } from './lib/math'
 
 const groups = [

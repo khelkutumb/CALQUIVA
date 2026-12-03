@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
   Calculator, CalendarDays, Check, ChevronLeft, ChevronRight,
   Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, Sun, TrendingUp, Wallet, X
+  SlidersHorizontal, Sun, TrendingUp, Wallet, X, HeartPulse, BriefcaseBusiness, Clock3
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 
@@ -57,14 +57,16 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
-const popularSlugs = ['emi','gst','percentage','sip','marks-percentage','discount','profit-margin','date-difference']
+const popularSlugs = ['emi','bmi','sip','gst','fd','percentage','age','ppf','salary-hike','cagr']
 const iconFor = (slug:string) => {
-  if (['emi','sip','lump-sum','simple-interest','compound-interest','inflation'].includes(slug)) return Banknote
+  if (['emi','sip','lump-sum','simple-interest','compound-interest','inflation','fd','rd','ppf','cagr','swp','loan-eligibility'].includes(slug)) return Banknote
   if (['gst','discount','percentage','percentage-change','profit-margin','commission'].includes(slug)) return Percent
   if (['marks-percentage','attendance','weighted-average','cgpa'].includes(slug)) return GraduationCap
-  if (['age','date-difference'].includes(slug)) return CalendarDays
+  if (['bmi','bmr'].includes(slug)) return HeartPulse
+  if (['salary-hike'].includes(slug)) return BriefcaseBusiness
+  if (['work-hours','age','date-difference'].includes(slug)) return Clock3
   if (['profit-loss','break-even','markup'].includes(slug)) return TrendingUp
-  if (['bill-split','electricity-bill','daily-wage','fuel-cost'].includes(slug)) return Wallet
+  if (['bill-split','electricity-bill','daily-wage','fuel-cost','tip'].includes(slug)) return Wallet
   return Calculator
 }
 
@@ -102,6 +104,7 @@ function Home() {
   const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter((c):c is typeof calculators[number]=>Boolean(c))
   const visible=useMemo(()=>calculators.filter(c=>(category!=='All'||query.trim()!==''||!popularSlugs.includes(c.slug))&&(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const grouped=categories.slice(1).map(name=>({name,items:visible.filter(c=>c.category===name)})).filter(g=>g.items.length)
+  const showFeatured=category==='All'&&!query.trim()
   const slide=(direction:number)=>railRef.current?.scrollBy({left:direction*320,behavior:'smooth'})
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for finance, GST, education, everyday maths and more. Explore transparent formulas, adjustable scenarios and private browser-based calculations."/>
@@ -117,11 +120,11 @@ function Home() {
         <div className="hero-index">CALQUIVA / 2026</div>
       </section>
 
-      <section className="popular-section">
+      {showFeatured&&<section className="popular-section">
         <div className="section-topline"><div><span className="section-overline">START WITH THE ESSENTIALS</span><h2>Useful from the first tap.</h2></div><div className="rail-controls"><button onClick={()=>slide(-1)} aria-label="Previous calculators"><ChevronLeft size={19}/></button><button onClick={()=>slide(1)} aria-label="Next calculators"><ChevronRight size={19}/></button></div></div>
         <div className="tool-rail" ref={railRef} aria-label="Popular calculators">{popular.map((item,i)=><ToolSlide key={item.slug} item={item} index={i}/>)}</div>
         <div className="rail-hint"><span>SWIPE OR SCROLL TO EXPLORE</span><span className="rail-line"/></div>
-      </section>
+      </section>}
 
       <section className="directory-section" id="calculators">
         <div className="directory-heading"><div><span className="section-overline">THE FULL TOOLKIT</span><h2>Find the right tool.</h2><p>Search by task, or browse a category. Every calculator has its own purpose and explanation.</p></div><div className="tool-count"><strong>{visible.length+(category==='All'&&!query.trim()?popular.length:0)}</strong><span>unique tools available</span></div></div>
@@ -152,9 +155,15 @@ const sliderProfiles:Record<string,Record<string,{min:number;max:number;step:num
   'electricity-bill':{units:{min:0,max:1000,step:10},rate:{min:1,max:20,step:.5},fixed:{min:0,max:1000,step:10}},
   'fuel-cost':{distance:{min:1,max:2000,step:10},efficiency:{min:5,max:40,step:.5},price:{min:70,max:150,step:1}},
   'bill-split':{total:{min:100,max:50000,step:100},people:{min:1,max:20,step:1},tip:{min:0,max:20,step:1}},
-  'percentage':{part:{min:0,max:1000,step:10},whole:{min:1,max:1000,step:10}}
+  'percentage':{part:{min:0,max:1000,step:10},whole:{min:1,max:1000,step:10}},
+  fd:{principal:{min:10000,max:10000000,step:10000},rate:{min:1,max:12,step:.1},years:{min:1,max:10,step:1}},
+  ppf:{annual:{min:500,max:150000,step:500},rate:{min:5,max:9,step:.1},years:{min:1,max:15,step:1}},
+  bmi:{weight:{min:30,max:200,step:1},height:{min:120,max:220,step:1}},
+  'salary-hike':{salary:{min:10000,max:300000,step:1000},rate:{min:0,max:50,step:1}},
+  cagr:{start:{min:1000,max:10000000,step:1000},end:{min:1000,max:20000000,step:1000},years:{min:1,max:40,step:1}},
+  'loan-eligibility':{income:{min:10000,max:500000,step:5000},existing:{min:0,max:200000,step:1000},foir:{min:20,max:75,step:1},rate:{min:5,max:20,step:.25},months:{min:12,max:360,step:6}}
 }
-const moneySlugs=new Set(['emi','discount','simple-interest','compound-interest','gst','sip','lump-sum','inflation','fuel-cost','bill-split','electricity-bill','daily-wage','commission','profit-loss','markup'])
+const moneySlugs=new Set(['emi','discount','simple-interest','compound-interest','gst','sip','lump-sum','inflation','fuel-cost','bill-split','electricity-bill','daily-wage','commission','profit-loss','markup','fd','rd','ppf','swp','loan-eligibility','salary-hike','tip'])
 function numericValues(definition:typeof calculators[number],values:Record<string,string>){
   return Object.fromEntries(definition.fields.map(f=>[f.key,values[f.key]?.trim()===''?NaN:f.type==='date'?Date.parse(values[f.key]+'T00:00:00Z'):Number(values[f.key])])) as Record<string,number>
 }
@@ -165,7 +174,7 @@ function displayResult(slug:string,result:{value:number;label?:string;details?:s
   const prefix=moneySlugs.has(slug)?'₹':''
   return prefix+formatNumber(result.value)+suffix
 }
-function sliderText(key:string,value:string){if(key==='months')return value+' months';if(key==='years')return value+' years';if(key==='rate'||key==='tip')return value+'%';if(key==='principal'||key==='monthly'||key==='price'||key==='total'||key==='fixed'||key==='wage')return '₹'+formatNumber(Number(value));if(key==='units')return value+' kWh';if(key==='distance')return value+' km';if(key==='efficiency')return value+' km/L';return value}
+function sliderText(key:string,value:string){if(key==='months')return value+' months';if(key==='years')return value+' years';if(key==='rate'||key==='tip'||key==='foir')return value+'%';if(key==='principal'||key==='monthly'||key==='price'||key==='total'||key==='fixed'||key==='wage'||key==='annual'||key==='salary'||key==='income'||key==='existing'||key==='start'||key==='end'||key==='bill'||key==='withdrawal')return '₹'+formatNumber(Number(value));if(key==='units')return value+' kWh';if(key==='distance')return value+' km';if(key==='efficiency')return value+' km/L';return value}
 
 function CalculatorPage(){
   const {slug=''}=useParams()

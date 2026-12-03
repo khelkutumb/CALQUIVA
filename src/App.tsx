@@ -81,7 +81,7 @@ function QuickPercent() {
       <label><span>Amount</span><div className="quick-input"><span>₹</span><input aria-label="Amount" inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} /></div></label>
       <label><span>Rate</span><div className="quick-input"><input aria-label="Percentage rate" inputMode="decimal" value={rate} onChange={e=>setRate(e.target.value)}/><b>%</b></div></label>
     </div>
-    <div className="quick-answer"><div><span>YOUR ANSWER</span><strong>₹{new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value)}</strong></div><ArrowUpRight size={23}/></div>
+    <div className="quick-answer"><div><span>YOUR ANSWER</span><strong role="status" aria-live="polite">₹{new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value)}</strong></div><ArrowUpRight size={23}/></div>
     <Link to="/calculator/percentage" className="quick-link">Open full percentage calculator <ArrowRight size={15}/></Link>
   </div>
 }
@@ -89,7 +89,7 @@ function QuickPercent() {
 function ToolSlide({item}:{item:typeof calculators[number]}) {
   const Icon=iconFor(item.slug)
   return <Link className={item.slug==='emi'?'tool-slide tool-slide-featured':'tool-slide'} to={'/calculator/'+item.slug}>
-    <div className="slide-meta"><span>{item.category}</span><span>POPULAR</span></div>
+    <div className="slide-meta"><span>{item.category}</span>{item.slug==='emi'&&<span>FEATURED</span>}</div>
     <div className="slide-icon"><Icon size={22}/></div>
     <div className="slide-content"><h3>{item.title}</h3><p>{item.description}</p></div>
     <span className="slide-action">Open calculator <ArrowUpRight size={16}/></span>

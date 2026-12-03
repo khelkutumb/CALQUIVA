@@ -101,8 +101,6 @@ function Home() {
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const galleryItems=useMemo(()=>visible.map(item=>({image:calculatorArtwork(item.title,calculators.findIndex(c=>c.slug===item.slug)),text:item.title,href:'/calculator/'+item.slug})),[visible])
   const openGalleryItem=useCallback((index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)},[navigate,visible])
-  const showSets=category==='All'&&!query.trim()
-  const calculatorSets=[{id:'quick',title:'Everyday & study',description:'Quick answers for everyday maths and learning.',slugs:['percentage','discount','average','ratio','marks-percentage','attendance']},{id:'money',title:'Money & business',description:'Understand payments, savings, tax and business performance.',slugs:['emi','sip','gst','compound-interest','profit-margin','break-even']}]
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
@@ -116,13 +114,6 @@ function Home() {
         <div className="hero-demo"><QuickPercent/></div>
         
       </section>
-
-      {showSets&&<section className="calculator-sets" aria-label="Calculator collections">
-        {calculatorSets.map(set=><div className="calculator-set" key={set.id}>
-          <div className="calculator-set-heading"><div><span className="set-eyebrow">{set.id==='quick'?'QUICK TOOLS':'PLAN WITH CONFIDENCE'}</span><h2>{set.title}</h2><p>{set.description}</p></div></div>
-          <div className="calculator-set-grid">{set.slugs.map(slug=>{const item=calculators.find(c=>c.slug===slug);if(!item)return null;const Icon=iconFor(item.slug);return <Link className="directory-card" key={slug} to={'/calculator/'+slug}><span className="directory-card-top"><span className="directory-row-icon"><Icon size={18}/></span><ArrowUpRight size={18} className="directory-arrow"/></span><span className="directory-row-main"><strong>{item.title}</strong><small>{item.description}</small></span><span className="directory-card-action">Open calculator <ArrowRight size={14}/></span></Link>})}</div>
-        </div>)}
-      </section>}
 
       <section className="directory-section" id="calculators">
         <div className="directory-heading"><div><h2>Find a calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>unique tools available</span></div></div>

@@ -397,3 +397,21 @@ body{margin:0}
 @media(max-width:900px){.calculator-sets{grid-template-columns:1fr;gap:34px;padding:48px 28px}}
 @media(max-width:720px){.calculator-sets{padding:42px 16px;gap:30px}.calculator-set-grid{gap:9px}.calculator-set .directory-card{min-height:150px;padding:11px}}
 @media(max-width:360px){.calculator-set-grid{grid-template-columns:1fr}}
+
+/* Circular calculator gallery */
+.gallery-category-filter{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}
+.gallery-filter{min-height:38px;padding:0 13px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer}
+.gallery-filter:hover,.gallery-filter.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.calculator-gallery-wrap{position:relative;width:100%;height:clamp(390px,46vw,570px);margin-top:6px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.circular-gallery{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none}
+.circular-gallery:active{cursor:grabbing}
+.circular-gallery canvas{display:block;width:100%;height:100%}
+.gallery-hint{position:absolute;left:20px;bottom:16px;z-index:2;padding:7px 10px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.07em;pointer-events:none}
+.circular-gallery-fallback{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.gallery-fallback-card{min-height:110px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:14px;padding:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+.gallery-fallback-card>span:first-child{grid-column:1/-1;font:500 10px 'IBM Plex Mono',monospace;color:var(--muted)}
+.gallery-fallback-card strong{font:600 14px Sora,Inter,sans-serif;align-self:end}
+.gallery-fallback-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+@media(max-width:800px){.calculator-gallery-wrap{height:390px}.circular-gallery-fallback{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.calculator-gallery-wrap{height:330px}.gallery-category-filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.gallery-filter{flex:0 0 auto}.circular-gallery-fallback{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gallery-fallback-card{transition:none}}

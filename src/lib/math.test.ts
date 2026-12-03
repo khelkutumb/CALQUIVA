@@ -45,3 +45,17 @@ describe('education and conversions',()=>{
   it('calculates date difference in days',()=>expect(run('date-difference',{startDate:Date.parse('2026-01-01T00:00:00Z'),endDate:Date.parse('2026-01-11T00:00:00Z')}).value).toBe(10))
   it('estimates electricity charges from entered tariff',()=>expect(run('electricity-bill',{units:100,rate:7,fixed:50}).value).toBe(750))
 })
+
+describe('new high-demand calculators',()=>{
+  it('calculates BMI with the metric formula',()=>expect(run('bmi',{weight:70,height:170}).value).toBeCloseTo(24.2215,3))
+  it('calculates fixed deposit maturity',()=>expect(run('fd',{principal:100000,rate:7,years:1,frequency:4}).value).toBeCloseTo(107185.9,0))
+  it('calculates recurring deposit estimate',()=>expect(run('rd',{monthly:1000,rate:0,months:12}).value).toBe(12000))
+  it('projects PPF balance for a zero-rate assumption',()=>expect(run('ppf',{annual:1000,rate:0,years:15}).value).toBe(15000))
+  it('calculates CAGR',()=>expect(run('cagr',{start:100,end:121,years:2}).value).toBeCloseTo(10,6))
+  it('calculates revised salary after a hike',()=>expect(run('salary-hike',{salary:50000,rate:10}).value).toBe(55000))
+  it('calculates work hours across midnight',()=>expect(run('work-hours',{start:22,end:6,break:1}).value).toBe(7))
+  it('calculates tip and per-person share',()=>expect(run('tip',{bill:1800,rate:10,people:3}).value).toBe(660))
+  it('estimates loan eligibility with zero interest',()=>expect(run('loan-eligibility',{income:50000,existing:5000,foir:50,rate:0,months:120}).value).toBe(2400000))
+  it('calculates remaining SWP balance with zero return',()=>expect(run('swp',{principal:100000,withdrawal:1000,rate:0,months:12}).value).toBe(88000))
+  it('calculates Mifflin St Jeor BMR',()=>expect(run('bmr',{weight:70,height:170,age:30,constant:5}).value).toBe(1617.5))
+})

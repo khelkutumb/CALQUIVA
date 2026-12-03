@@ -57,7 +57,6 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
-const popularSlugs = ['emi','bmi','sip','gst','fd','percentage','age','ppf','salary-hike','cagr']
 const iconFor = (slug:string) => {
   if (['emi','sip','lump-sum','simple-interest','compound-interest','inflation','fd','rd','ppf','cagr','swp','loan-eligibility'].includes(slug)) return Banknote
   if (['gst','discount','percentage','percentage-change','profit-margin','commission'].includes(slug)) return Percent

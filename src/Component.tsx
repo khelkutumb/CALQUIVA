@@ -99,28 +99,12 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
       camera=new Camera(gl); camera.fov=45; camera.position.z=20
       scene=new Transform()
       geometry=new Plane(gl,{widthSegments:40,heightSegments:24})
-      const repeated=items
-      const imagePromises=repeated.map((item,index)=>new Promise<void>(resolve=>{
-        const texture=new Texture(gl,{generateMipmaps:true})
-        const img=new Image(); img.decoding='async'; img.src=item.image
-        img.onload=()=>{texture.image=img}
-        img.onerror=()=>{texture.image=makeLabel(gl,item.text,'#777','600 20px sans-serif')}
-        const labelTexture=makeLabel(gl,item.text,textColor,font)
-        const labelProgram=new Program(gl,{vertex:`
-          attribute vec3 position; attribute vec2 uv; uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix; varying vec2 vUv;
-          void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
-        `,fragment:`
-          precision highp float; uniform sampler2D tMap; varying vec2 vUv;
-          void main(){vec4 c=texture2D(tMap,vUv);gl_FragColor=c;}
-        `,uniforms:{tMap:{value:labelTexture}},transparent:true,depthTest:false})
+      items.forEach((item,index)=>{
+        const texture=makeCardTexture(gl,item,index,font)
         const mesh=new Mesh(gl,{geometry,program:new Program(gl,{vertex,fragment,uniforms:{tMap:{value:texture},uImageSizes:{value:[800,600]},uPlaneSizes:{value:[1,1]},uBorderRadius:{value:borderRadius},uTime:{value:index*.7},uSpeed:{value:0}},transparent:true,depthTest:false,depthWrite:false})})
-        const label=new Mesh(gl,{geometry:new Plane(gl),program:labelProgram})
-        label.scale.set(2.0,.27,1); label.position.y=-1.4; label.setParent(mesh)
         mesh.setParent(scene)
-        medias.push({mesh,texture,imageSize:[800,600],x:0,width:0,extra:0,label})
-        img.onload=()=>{texture.image=img;medias[index].imageSize=[img.naturalWidth,img.naturalHeight];resolve()}
-        img.onerror=()=>resolve()
-      }))
+        medias.push({mesh,texture,imageSize:[800,600],x:0,width:0,extra:0})
+      })
       const resize=()=>{
         const w=el.clientWidth,h=el.clientHeight
         renderer.setSize(w,h); camera.perspective({aspect:w/h})

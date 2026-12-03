@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -100,7 +100,7 @@ function Home() {
   const navigate=useNavigate()
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const galleryItems=useMemo(()=>visible.map((item,index)=>({image:calculatorArtwork(item.title,calculators.findIndex(c=>c.slug===item.slug)),text:item.title,href:'/calculator/'+item.slug})),[visible])
-  const openGalleryItem=(index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)}
+  const openGalleryItem=useCallback((index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)},[navigate,visible])
   const showSets=category==='All'&&!query.trim()
   const calculatorSets=[{id:'quick',title:'Everyday & study',description:'Quick answers for everyday maths and learning.',slugs:['percentage','discount','average','ratio','marks-percentage','attendance']},{id:'money',title:'Money & business',description:'Understand payments, savings, tax and business performance.',slugs:['emi','sip','gst','compound-interest','profit-margin','break-even']}]
   return <>

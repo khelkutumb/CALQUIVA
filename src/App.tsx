@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
+  ArrowLeft, ArrowRight, ArrowUpRight, BookOpen,
   Calculator, Check,
-  Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, Sun, TrendingUp, Wallet, X
+  Copy, Menu, Moon, RotateCcw, Search, ShieldCheck,
+  SlidersHorizontal, Sun, X
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 import { CircularGallery } from './Component'

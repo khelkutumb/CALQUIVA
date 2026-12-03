@@ -113,3 +113,75 @@ body{font-family:Inter,Arial,sans-serif}
 .result-surface{box-shadow:6px 6px 0 #d5d5d5}
 }
 @media(hover:none){.tool-slide:hover{transform:none;box-shadow:none}.tool-slide:active{transform:scale(.985)}}
+
+
+/* Editorial product interface: sharper hierarchy, active controls, no decorative duplication */
+:root{--type-display:Sora,Inter,sans-serif;--type-ui:Inter,Arial,sans-serif;--type-data:'IBM Plex Mono',monospace}
+body{font-family:var(--type-ui);letter-spacing:-.012em}
+h1,h2,h3,.brand,.result-figure{font-family:var(--type-display);letter-spacing:-.045em}
+button,a,input{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.popular-section{overflow:hidden}
+.section-topline{align-items:flex-end}
+.section-topline h2,.directory-heading h2{letter-spacing:-.055em}
+.tool-rail{display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;scroll-behavior:smooth;padding:13px 4px 22px}
+.tool-slide{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;flex:0 0 29%;min-width:260px;min-height:310px;margin:0 13px 0 0;padding:23px 23px 20px;scroll-snap-align:start;overflow:hidden}
+.tool-slide:nth-child(3n+2){flex-basis:25%;min-height:278px;margin-top:32px}
+.tool-slide:nth-child(3n){flex-basis:31%;min-height:294px;margin-top:12px}
+.tool-slide::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .28s ease}
+.tool-slide:hover::before{transform:scaleY(1)}
+.tool-slide-featured{background:#111;color:#fff}
+.tool-slide-featured::before{background:#fff}
+.slide-meta{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.slide-icon{margin-top:28px}
+.slide-content{position:relative;z-index:1;margin-top:auto;padding:28px 0 18px}
+.slide-content h3{max-width:250px;font-size:clamp(22px,2vw,29px);line-height:1.1;letter-spacing:-.06em}
+.slide-content p{max-width:290px;min-height:38px;font-size:12px;line-height:1.65}
+.slide-action{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:15px}
+.slide-action svg{transition:transform .2s ease}
+.tool-slide:hover .slide-action svg{transform:translate(3px,-3px)}
+.tool-slide:hover{transform:translateY(-5px)}
+.tool-slide-featured:hover{background:#222}
+.rail-hint{display:flex;align-items:center;gap:14px;margin-top:3px}
+.rail-line{height:1px;flex:1;background:var(--line)}
+.rail-controls button{display:grid;place-items:center}
+.rail-controls button:active,.button-primary:active,.button-light:active,.calculate-button:active{transform:translateY(1px) scale(.98)}
+.directory-heading{align-items:end}
+.directory-groups{align-items:start}
+.directory-group{border-top:1px solid var(--line-strong);padding-top:13px}
+.directory-group-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.directory-group-head h3{font:600 11px var(--type-data);letter-spacing:.08em;text-transform:uppercase}
+.directory-row{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:14px;align-items:center;min-height:72px;border-bottom:1px solid var(--line);padding:12px 10px 12px 0}
+.directory-row::after{content:"";position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--ink);transition:width .28s ease}
+.directory-row:hover::after{width:100%}
+.directory-row-icon{display:grid;place-items:center}
+.directory-arrow{transition:transform .2s ease}
+.directory-row:hover .directory-arrow{transform:translate(3px,-3px)}
+.calculator-page{max-width:1180px}
+.calculator-intro{border-bottom:1px solid var(--line);padding-bottom:25px}
+.calculator-intro h1{font-size:clamp(42px,6vw,70px);line-height:.98;letter-spacing:-.075em}
+.calculator-index strong{font-family:var(--type-data);font-weight:400;letter-spacing:-.09em}
+.calculator-workspace{align-items:start;gap:18px}
+.input-surface{border:1px solid var(--line-strong);box-shadow:7px 7px 0 var(--paper-2);padding:clamp(22px,3vw,34px)}
+.result-surface{position:sticky;top:95px;min-height:430px;box-shadow:10px 10px 0 #d5d5d5}
+.surface-overline,.tool-category-label,.section-overline{font-family:var(--type-data);letter-spacing:.1em}
+.field-control{gap:9px}
+.field-label{font-size:12px;font-weight:650}
+.value-input{height:52px;border:1px solid var(--line-strong);font:500 17px var(--type-data);padding:0 14px;transition:border-color .18s,box-shadow .18s,background .18s}
+.value-input:hover{border-color:var(--ink)}
+.range-control input[type=range]{accent-color:var(--ink);cursor:ew-resize}
+.range-limits{font:10px var(--type-data)}
+.form-actions{align-items:center}
+.calculate-button{min-height:54px;box-shadow:4px 4px 0 #bcbcbc}
+.calculate-button:hover{box-shadow:6px 6px 0 #bcbcbc;transform:translate(-2px,-2px)}
+.result-figure{font-variant-numeric:tabular-nums;animation:answer-enter .34s cubic-bezier(.16,1,.3,1) both}
+.result-details>div{animation:detail-enter .28s ease both}
+.result-details>div:nth-child(2){animation-delay:.04s}
+.result-details>div:nth-child(3){animation-delay:.08s}
+.copy-button{transition:background .18s,color .18s,transform .18s}
+.copy-button:active{transform:scale(.97)}
+@keyframes answer-enter{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes detail-enter{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:850px){.tool-slide{flex-basis:42%;min-height:292px}.tool-slide:nth-child(3n+2){flex-basis:38%;min-height:270px}.tool-slide:nth-child(3n){flex-basis:43%;min-height:282px}.result-surface{position:relative;top:auto}}
+@media(max-width:600px){.tool-rail{margin-right:-18px;padding-right:20px;scroll-padding-inline:18px}.tool-slide,.tool-slide:nth-child(3n+2),.tool-slide:nth-child(3n){flex:0 0 82%;min-width:245px;min-height:270px;margin-top:0;padding:20px}.slide-content{padding:21px 0 15px}.slide-content h3{font-size:25px}.result-surface{min-height:360px}.input-surface{box-shadow:4px 4px 0 var(--paper-2)}.calculator-intro h1{font-size:43px}}
+@media(prefers-reduced-motion:reduce){.result-figure,.result-details>div{animation:none}}

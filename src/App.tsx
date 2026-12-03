@@ -169,7 +169,7 @@ function numericValues(definition:typeof calculators[number],values:Record<strin
 function formatNumber(value:number){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value)}
 function displayResult(slug:string,result:{value:number;label?:string;details?:string[]}) {
   if(slug==='ratio'&&result.details?.[0])return result.details[0].replace(':',' : ')
-  const suffix=['marks-percentage','attendance','profit-margin','percentage','percentage-change','cgpa','cagr'].includes(slug)?'%':slug==='work-hours'?' hours':'':slug==='bmr'?' kcal/day':''
+  const suffix=['marks-percentage','attendance','profit-margin','percentage','percentage-change','cgpa','cagr'].includes(slug)?'%':slug==='work-hours'?' hours':slug==='bmr'?' kcal/day':''
   const prefix=moneySlugs.has(slug)?'₹':''
   return prefix+formatNumber(result.value)+suffix
 }

@@ -58,14 +58,6 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
-function calculatorArtwork(title:string,index:number){
-  const initials=title.split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()
-  const tones=['#e8e8e8','#dcdcdc','#f0f0f0','#d2d2d2','#e3e3e3']
-  const bg=tones[index%tones.length]
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="'+bg+'"/><path d="M0 470 800 160M0 550 800 240" stroke="#c4c4c4" stroke-width="2"/><circle cx="400" cy="270" r="150" fill="#fff" stroke="#111" stroke-width="3"/><text x="400" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="700" fill="#111">'+initials+'</text><path d="M70 70h140M70 95h90M590 500h140" stroke="#777" stroke-width="5"/></svg>'
-  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
-}
-
 function QuickPercent() {
   const [amount,setAmount]=useState('2500')
   const [rate,setRate]=useState('18')
@@ -87,7 +79,7 @@ function Home() {
   const [category,setCategory]=useState('All')
   const navigate=useNavigate()
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
-  const galleryItems=useMemo(()=>visible.map(item=>({image:calculatorArtwork(item.title,calculators.findIndex(c=>c.slug===item.slug)),text:item.title,href:'/calculator/'+item.slug})),[visible])
+  const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug})),[visible])
   const openGalleryItem=useCallback((index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)},[navigate,visible])
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>

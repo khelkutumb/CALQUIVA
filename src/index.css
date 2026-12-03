@@ -358,3 +358,6 @@ a{color:inherit;text-decoration:none}
   .nav.nav-open{display:flex}
   .header-actions{margin-left:auto}
 }
+
+/* Reset browser page margin so the layout reaches the viewport edge */
+body{margin:0}

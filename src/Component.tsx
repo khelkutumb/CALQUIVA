@@ -48,7 +48,7 @@ void main(){
   gl_FragColor=vec4(color.rgb,alpha);
 }`
 
-function makeCardTexture(gl:any,item:GalleryItem,index:number,font:string){
+function makeCardTexture(gl:any,item:GalleryItem,index:number,color:string,font:string){
   const canvas=document.createElement('canvas')
   canvas.width=800;canvas.height=600
   const ctx=canvas.getContext('2d')!
@@ -59,7 +59,7 @@ function makeCardTexture(gl:any,item:GalleryItem,index:number,font:string){
   ctx.fillStyle='#fff';ctx.strokeStyle='#111';ctx.lineWidth=3
   ctx.beginPath();ctx.arc(400,245,148,0,Math.PI*2);ctx.fill();ctx.stroke()
   const initials=item.text.split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()
-  ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle'
   ctx.font='700 112px Inter,Arial,sans-serif';ctx.fillText(initials,400,250)
   ctx.font=font;ctx.fillText(item.text,400,505,730)
   ctx.strokeStyle='#777';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(70,70);ctx.lineTo(210,70);ctx.moveTo(70,95);ctx.lineTo(160,95);ctx.stroke()
@@ -100,7 +100,7 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
       scene=new Transform()
       geometry=new Plane(gl,{widthSegments:40,heightSegments:24})
       items.forEach((item,index)=>{
-        const texture=makeCardTexture(gl,item,index,font)
+        const texture=makeCardTexture(gl,item,index,textColor,font)
         const mesh=new Mesh(gl,{geometry,program:new Program(gl,{vertex,fragment,uniforms:{tMap:{value:texture},uImageSizes:{value:[800,600]},uPlaneSizes:{value:[1,1]},uBorderRadius:{value:borderRadius},uTime:{value:index*.7},uSpeed:{value:0}},transparent:true,depthTest:false,depthWrite:false})})
         mesh.setParent(scene)
         medias.push({mesh,texture,imageSize:[800,600],x:0,width:0,extra:0})
@@ -161,11 +161,11 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
         })
         renderer.render({scene,camera});raf=requestAnimationFrame(animate)
       }
-      Promise.all(imagePromises).then(()=>{if(!destroyed)animate()})
+      animate()
     }catch{setFallback(true)}
     return()=>{
       destroyed=true;cancelAnimationFrame(raf);cleanups.forEach(fn=>fn())
-      medias.forEach(m=>{m.mesh.program.uniforms.tMap.value?.dispose?.()})
+      medias.forEach(m=>{m.texture?.dispose?.()})
       if(renderer){renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();(renderer.gl.canvas as HTMLCanvasElement).remove()}
     }
   },[items,bend,textColor,borderRadius,font,scrollSpeed,scrollEase,reduced,compact,onItemClick])

@@ -1,7 +1,7 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl'
 import { useEffect, useRef, useState } from 'react'
 
-export type GalleryItem = { image: string; text: string; href: string }
+export type GalleryItem = { text: string; href: string }
 type Props = {
   items: GalleryItem[]
   bend?: number

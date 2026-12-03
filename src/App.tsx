@@ -93,7 +93,6 @@ function ToolSlide({item,index}:{item:typeof calculators[number];index:number}) 
     <div className="slide-icon"><Icon size={22}/></div>
     <div className="slide-content"><h3>{item.title}</h3><p>{item.description}</p></div>
     <span className="slide-action">Explore calculator <ArrowUpRight size={16}/></span>
-    <span className="slide-corner-mark" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
   </Link>
 }
 

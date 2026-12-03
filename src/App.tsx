@@ -106,7 +106,7 @@ function Home() {
   const showFeatured=category==='All'&&!query.trim()
   const slide=(direction:number)=>railRef.current?.scrollBy({left:direction*320,behavior:'smooth'})
   return <>
-    <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for finance, GST, education, everyday maths and more. Explore transparent formulas, adjustable scenarios and private browser-based calculations."/>
+    <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
       <section className="hero">
         <div className="hero-copy-block">
@@ -169,7 +169,7 @@ function numericValues(definition:typeof calculators[number],values:Record<strin
 function formatNumber(value:number){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value)}
 function displayResult(slug:string,result:{value:number;label?:string;details?:string[]}) {
   if(slug==='ratio'&&result.details?.[0])return result.details[0].replace(':',' : ')
-  const suffix=['marks-percentage','attendance','profit-margin','percentage','percentage-change','cgpa'].includes(slug)?'%':''
+  const suffix=['marks-percentage','attendance','profit-margin','percentage','percentage-change','cgpa','cagr'].includes(slug)?'%':slug==='work-hours'?' hours':'':slug==='bmr'?' kcal/day':''
   const prefix=moneySlugs.has(slug)?'₹':''
   return prefix+formatNumber(result.value)+suffix
 }

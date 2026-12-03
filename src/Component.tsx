@@ -48,7 +48,7 @@ void main(){
   gl_FragColor=vec4(color.rgb,alpha);
 }`
 
-function makeLabel(gl: WebGLRenderingContext, text: string, color: string, font: string) {
+function makeLabel(gl: any, text: string, color: string, font: string) {
   const canvas=document.createElement('canvas')
   const ctx=canvas.getContext('2d')!
   canvas.width=512; canvas.height=72
@@ -71,20 +71,20 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
   useEffect(()=>{
     if(!host.current||reduced||items.length===0)return
     const el=host.current
-    let renderer:Renderer
+    let renderer:any
     let raf=0
     let destroyed=false
     let down=false
     let startX=0
     let startScroll=0
     let scroll={current:0,target:0,last:0}
-    let medias:{mesh:Mesh;texture:Texture;imageSize:[number,number];x:number;width:number;extra:number;label:Mesh}[]=[]
-    let camera:Camera,scene:Transform,geometry:Plane,gl:WebGLRenderingContext
+    let medias:any[]=[]
+    let camera:any,scene:any,geometry:any,gl:any
     const cleanups:(()=>void)[]=[]
     try{
       renderer=new Renderer({alpha:true,antialias:true,dpr:Math.min(window.devicePixelRatio||1,1.6)})
       gl=renderer.gl as WebGLRenderingContext
-      el.appendChild(gl.canvas)
+      el.appendChild(gl.canvas as HTMLCanvasElement)
       camera=new Camera(gl); camera.fov=45; camera.position.z=20
       scene=new Transform()
       geometry=new Plane(gl,{widthSegments:40,heightSegments:24})
@@ -173,7 +173,7 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
     return()=>{
       destroyed=true;cancelAnimationFrame(raf);cleanups.forEach(fn=>fn())
       medias.forEach(m=>{m.mesh.program.uniforms.tMap.value?.dispose?.()})
-      if(renderer){renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();renderer.gl.canvas.remove()}
+      if(renderer){renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();(renderer.gl.canvas as HTMLCanvasElement).remove()}
     }
   },[items,bend,textColor,borderRadius,font,scrollSpeed,scrollEase,reduced,onItemClick])
   if(reduced||fallback)return <div className={'circular-gallery-fallback '+className}>{items.map((item,i)=><a href={item.href} key={item.href} className="gallery-fallback-card"><span>{String(i+1).padStart(2,'0')}</span><strong>{item.text}</strong><span aria-hidden="true">↗</span></a>)}</div>

@@ -154,7 +154,7 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
         if(v)medias.forEach(m=>{
           let x=m.x-scroll.current
           const half=v.vw/2
-          const period=m.width*items.length
+          const period=m.width*medias.length
           while(x < -half-m.width) x+=period
           while(x > half+m.width) x-=period
           const bendAbs=Math.abs(bend),R=(half*half+bendAbs*bendAbs)/(2*bendAbs||1)

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
-  Calculator, CalendarDays, Check, ChevronLeft, ChevronRight,
+  Calculator, Check, ChevronLeft, ChevronRight,
   Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
   SlidersHorizontal, Sun, TrendingUp, Wallet, X, HeartPulse, BriefcaseBusiness, Clock3
 } from 'lucide-react'

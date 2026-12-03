@@ -62,14 +62,16 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
   const host=useRef<HTMLDivElement>(null)
   const [fallback,setFallback]=useState(false)
   const [reduced,setReduced]=useState(false)
+  const [compact,setCompact]=useState(false)
   useEffect(()=>{
     const media=window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update=()=>setReduced(media.matches)
-    update(); media.addEventListener?.('change',update)
-    return()=>media.removeEventListener?.('change',update)
+    const small=window.matchMedia('(max-width: 680px)')
+    const update=()=>{setReduced(media.matches);setCompact(small.matches)}
+    update(); media.addEventListener?.('change',update);small.addEventListener?.('change',update)
+    return()=>{media.removeEventListener?.('change',update);small.removeEventListener?.('change',update)}
   },[])
   useEffect(()=>{
-    if(!host.current||reduced||items.length===0)return
+    if(!host.current||reduced||compact||items.length===0)return
     const el=host.current
     let renderer:any
     let raf=0
@@ -88,7 +90,7 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
       camera=new Camera(gl); camera.fov=45; camera.position.z=20
       scene=new Transform()
       geometry=new Plane(gl,{widthSegments:40,heightSegments:24})
-      const repeated=[...items,...items,...items]
+      const repeated=items
       const imagePromises=repeated.map((item,index)=>new Promise<void>(resolve=>{
         const texture=new Texture(gl,{generateMipmaps:true})
         const img=new Image(); img.decoding='async'; img.src=item.image
@@ -175,7 +177,7 @@ export function CircularGallery({items,bend=2.2,textColor='#111111',borderRadius
       medias.forEach(m=>{m.mesh.program.uniforms.tMap.value?.dispose?.()})
       if(renderer){renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();(renderer.gl.canvas as HTMLCanvasElement).remove()}
     }
-  },[items,bend,textColor,borderRadius,font,scrollSpeed,scrollEase,reduced,onItemClick])
-  if(reduced||fallback)return <div className={'circular-gallery-fallback '+className}>{items.map((item,i)=><a href={item.href} key={item.href} className="gallery-fallback-card"><span>{String(i+1).padStart(2,'0')}</span><strong>{item.text}</strong><span aria-hidden="true">↗</span></a>)}</div>
+  },[items,bend,textColor,borderRadius,font,scrollSpeed,scrollEase,reduced,compact,onItemClick])
+  if(reduced||compact||fallback)return <div className={'circular-gallery-fallback '+className}>{items.map((item,i)=><a href={item.href} key={item.href} className="gallery-fallback-card"><span>{String(i+1).padStart(2,'0')}</span><strong>{item.text}</strong><span aria-hidden="true">↗</span></a>)}</div>
   return <div className={'circular-gallery '+className} ref={host} role="group" aria-label="Interactive calculator gallery" tabIndex={0}><span className="gallery-hint" aria-hidden="true">DRAG OR SCROLL TO EXPLORE · SELECT A CARD</span></div>
 }

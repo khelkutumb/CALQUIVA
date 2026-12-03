@@ -341,3 +341,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
 /* Browser-capture fixes */
 a{color:inherit;text-decoration:none}
 .tool-rail{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+
+/* Keep validation feedback inside the monochrome palette */
+.error-message{border-color:var(--line-strong);background:var(--paper-2);color:var(--ink)}
+.value-input[aria-invalid=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}

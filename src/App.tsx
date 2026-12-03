@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, Banknote, BookOpen,
   Calculator, Check,
   Copy, GraduationCap, Menu, Moon, Percent, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, Sun, TrendingUp, Wallet, X, HeartPulse, BriefcaseBusiness, Clock3
+  SlidersHorizontal, Sun, TrendingUp, Wallet, X
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 import { CircularGallery } from './Component'

@@ -483,7 +483,7 @@ h1,h2,h3,.brand,.quick-title,.calculator-intro h1,.surface-heading h2,.result-fi
 @media(max-width:720px){
  .site-header{top:8px;margin:8px 10px 0;height:60px;padding-inline:12px;border-radius:10px}
  .nav{top:60px;border:2px solid var(--ink);border-radius:0 0 10px 10px;background:var(--page)}
- .hero{margin:14px 10px 0;padding:43px 18px 30px;min-height:0;gap:30px;border-radius:12px}
+ .hero{grid-template-columns:1fr;margin:14px 10px 0;padding:43px 18px 30px;min-height:0;gap:30px;border-radius:12px}
  .hero h1{font-size:clamp(43px,12vw,68px)}
  .hero:after{width:170px;height:170px;right:-40px;top:18px}
  .hero-demo{max-width:none}

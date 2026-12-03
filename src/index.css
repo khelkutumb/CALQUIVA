@@ -322,3 +322,18 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .directory-card:active{transform:scale(.99)}
 .category-tab:focus-visible,.icon-button:focus-visible,.rail-controls button:focus-visible,.reset-button:focus-visible,.copy-button:focus-visible,.calculate-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .quick-input input:focus-visible{outline:none}
+
+/* Touch-size and reading-comfort corrections */
+.category-tab{min-height:44px}
+.reset-button,.copy-button{min-height:44px}
+.directory-search button{width:44px;height:44px;min-width:44px}
+.slide-content p{font-size:12px}
+.directory-row-main small{font-size:12px}
+.benefit-card p{font-size:12px}
+.field-label{font-size:12px}
+.range-control input[type=range]{min-height:32px}
+.form-note{font-size:11px}
+@media(max-width:720px){
+  .directory-row-main small{font-size:11px}
+  .benefit-card p{font-size:12px}
+}

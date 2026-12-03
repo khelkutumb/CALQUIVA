@@ -58,18 +58,6 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
-const iconFor = (slug:string) => {
-  if (['emi','sip','lump-sum','simple-interest','compound-interest','inflation','fd','rd','ppf','cagr','swp','loan-eligibility'].includes(slug)) return Banknote
-  if (['gst','discount','percentage','percentage-change','profit-margin','commission'].includes(slug)) return Percent
-  if (['marks-percentage','attendance','weighted-average','cgpa'].includes(slug)) return GraduationCap
-  if (['bmi','bmr'].includes(slug)) return HeartPulse
-  if (['salary-hike'].includes(slug)) return BriefcaseBusiness
-  if (['work-hours','age','date-difference'].includes(slug)) return Clock3
-  if (['profit-loss','break-even','markup'].includes(slug)) return TrendingUp
-  if (['bill-split','electricity-bill','daily-wage','fuel-cost','tip'].includes(slug)) return Wallet
-  return Calculator
-}
-
 function calculatorArtwork(title:string,index:number){
   const initials=title.split(/\\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()
   const tones=['#e8e8e8','#dcdcdc','#f0f0f0','#d2d2d2','#e3e3e3']

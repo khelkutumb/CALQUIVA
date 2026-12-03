@@ -42,4 +42,15 @@
   <url><loc>https://calquiva.pages.dev/calculator/date-difference</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://calquiva.pages.dev/calculator/electricity-bill</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://calquiva.pages.dev/calculator/daily-wage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/bmi</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/fd</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/rd</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/ppf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/cagr</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/salary-hike</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/work-hours</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/tip</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/loan-eligibility</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/swp</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://calquiva.pages.dev/calculator/bmr</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

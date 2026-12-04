@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen,
   Calculator, Check,
   Copy, Menu, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, X, Sun, Moon, Home as HomeIcon, ChevronDown
+  SlidersHorizontal, X, Sun, Moon, Home as HomeIcon, ChevronDown, HeartPulse, Percent, CalendarDays, Wallet, Ruler, BriefcaseBusiness, ArrowDownUp, Grid2X2, Sigma, Landmark, Activity, Zap, Shield, Star, Globe, Clock, PiggyBank, Car, House, Calculator as CalcIcon, SearchCheck, Layers, TrendingUp, Banknote, Menu as MenuIcon
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 import { CircularGallery, FeaturedCarousel } from './Component'
@@ -38,23 +38,25 @@ function Header() {
   const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
   const [open,setOpen] = useState(false)
   const [search,setSearch] = useState('')
+  const location=useLocation()
   useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
   const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calquiva-search',{detail:value}))}
+  const navClass=(path:string)=>location.pathname===path?'active':''
   return <header className="site-header">
     <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
-      <Link to="/" className="nav-home" onClick={()=>setOpen(false)}><HomeIcon size={15}/> Home</Link>
-      <a href="/#calculators" onClick={()=>setOpen(false)}>Calculators <ChevronDown size={13}/></a>
-      <a href="/#calculators" onClick={()=>setOpen(false)}>Tools <ChevronDown size={13}/></a>
-      <Link to="/about" onClick={()=>setOpen(false)}>Resources</Link>
-      <Link to="/about" onClick={()=>setOpen(false)}>About</Link>
-      <Link to="/contact" onClick={()=>setOpen(false)}>Help</Link>
+      <Link to="/" className={navClass('/')} onClick={()=>setOpen(false)}>Home</Link>
+      <Link to="/calculators" className={navClass('/calculators')} onClick={()=>setOpen(false)}>Calculators <ChevronDown size={13}/></Link>
+      <a href="/calculators?type=tools" onClick={()=>setOpen(false)}>Tools <ChevronDown size={13}/></a>
+      <Link to="/about" onClick={()=>setOpen(false)}>Resources <ChevronDown size={13}/></Link>
+      <Link to="/about" className={navClass('/about')} onClick={()=>setOpen(false)}>About</Link>
+      <Link to="/contact" className={navClass('/contact')} onClick={()=>setOpen(false)}>Help</Link>
     </nav>
     <div className="header-actions">
-      <label className="header-search"><Search size={17}/><input value={search} onChange={e=>updateSearch(e.target.value)} placeholder="Search calculators..." aria-label="Search calculators"/>{search&&<button type="button" onClick={()=>updateSearch('')} aria-label="Clear search"><X size={14}/></button>}</label>
+      <label className="header-search"><Search size={17}/><input value={search} onChange={e=>updateSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')window.location.href='/calculators?q='+encodeURIComponent(search)}} placeholder="Search calculators..." aria-label="Search calculators"/>{search&&<button type="button" onClick={()=>updateSearch('')} aria-label="Clear search"><X size={14}/></button>}</label>
       <span className="header-separator"/>
       <button className="theme-toggle" type="button" onClick={()=>setDark(!dark)} aria-label={dark?'Switch to light mode':'Switch to dark mode'}>{dark?<Sun size={20}/>:<Moon size={20}/>}</button>
-      <a className="header-cta" href="/#calculators">Get Started <ArrowRight size={15}/></a>
+      <Link className="header-cta" to="/calculators"> <span className="login-mark">●</span> Login</Link>
       <button className="icon-button mobile-menu" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>
@@ -65,40 +67,73 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
+const popularSlugs=['age','bmi','emi','percentage','gst','loan-eligibility','sip','discount']
+const cardIcon=(slug:string)=>{
+ const map:Record<string,any>={age:CalendarDays,bmi:HeartPulse,emi:House,percentage:Percent,gst:Receipt, 'loan-eligibility:Landmark',sip:TrendingUp,discount:Percent, 'simple-interest':Banknote,'compound-interest':PiggyBank,temperature:Activity,length:Ruler,weight:Layers, 'date-difference':Clock, 'profit-loss':TrendingUp, 'break-even':BriefcaseBusiness}
+ return map[slug]??Calculator
+}
 function Home() {
-  const [query,setQuery]=useState('')
-  const [category,setCategory]=useState('All')
-  useEffect(()=>{const handler=(event:Event)=>setQuery((event as CustomEvent<string>).detail);window.addEventListener('calquiva-search',handler);return()=>window.removeEventListener('calquiva-search',handler)},[])
-  const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
-  const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug,category:item.category,description:item.description})),[visible])
-  return <>
-    <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
-    <main>
-      <section className="hero">
-        <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
-        <span className="hero-planet planet-one"/><span className="hero-planet planet-two"/><span className="hero-planet planet-three"/>
-        <div className="hero-copy-block">
-          <span className="hero-pill">ϟ &nbsp; Fast · Accurate · Free</span>
-          <h1>Calculate<br/>Smarter with<br/><em>CALQUIVA</em></h1>
-          <p>Premium calculators for everyday needs — students, professionals and everyone.</p>
-          <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a><Link to="/about" className="button-outline">Learn More <ArrowUpRight size={16}/></Link></div>
-        </div>
-        <FeaturedCarousel/>
-        <div className="hero-trustbar"><span><b>ϟ</b> Instant results</span><span><b>♢</b> 100% free</span><span><b>☆</b> No sign-up</span></div>
-      </section>
-
-      <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><span className="section-kicker">POPULAR CALCULATORS</span><h2>Tools for every calculation</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
-        <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
-        <div className="gallery-category-filter" aria-label="Filter calculators">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'gallery-filter active':'gallery-filter'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-        {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems}/></div>}
-      </section>
-
-    </main>
-    <Footer/>
-  </>
+ const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter(Boolean) as typeof calculators
+ return <>
+  <Seo title="CALQUIVA — Calculate Smarter" description="Free calculators for finance, maths, education, business and everyday decisions. Fast, clear and easy to use."/>
+  <main className="home-page">
+   <section className="hero">
+    <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+    <div className="hero-copy-block">
+     <span className="hero-pill">✦ &nbsp; Fast · Accurate · Free</span>
+     <h1>Calculate<br/>Smarter with<br/><em>CALQUIVA</em></h1>
+     <p>Premium calculators for everyday needs — students, professionals and everyone.</p>
+     <div className="hero-actions"><Link to="/calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></Link><Link to="/about" className="button-outline">Learn More <ArrowUpRight size={16}/></Link></div>
+    </div>
+    <FeaturedCarousel/>
+    <div className="hero-bottom-curve"/>
+   </section>
+   <section className="popular-section">
+    <div className="popular-heading"><div><span className="section-kicker">QUICK ACCESS</span><h2>Popular Calculators</h2><p>Quick access to our most used calculators</p></div><Link to="/calculators" className="button-outline">View All Calculators <ArrowRight size={15}/></Link></div>
+    <div className="popular-grid">{popular.map(c=>{const Icon=cardIcon(c.slug);return <Link to={'/calculator/'+c.slug} className={'popular-card tone-'+(popular.indexOf(c)%6)} key={c.slug}><Icon size={32}/><span><strong>{c.title}</strong><small>{c.description}</small></span><i><ArrowRight size={17}/></i></Link>})}</div>
+   </section>
+   <section className="trust-strip"><div><Zap/><span><b>Instant Results</b><small>Get accurate answers instantly</small></span></div><div><Shield/><span><b>100% Free</b><small>No hidden charges</small></span></div><div><ShieldCheck/><span><b>Your Privacy Matters</b><small>Your data stays on your device</small></span></div><div><Star/><span><b>Easy to Use</b><small>Simple and intuitive</small></span></div></section>
+  </main><Footer/>
+ </>
 }
 
+const directoryGroups=[
+ {name:'All Calculators',icon:Grid2X2,match:()=>true},
+ {name:'Financial Calculators',icon:Wallet,match:(c:any)=>['Finance'].includes(c.category)},
+ {name:'Math Calculators',icon:Sigma,match:(c:any)=>['Everyday maths','Scientific'].includes(c.category)},
+ {name:'Business Calculators',icon:BriefcaseBusiness,match:(c:any)=>c.category==='Business'},
+ {name:'Health Calculators',icon:HeartPulse,match:(c:any)=>c.category==='Health & Fitness'},
+ {name:'Conversion Calculators',icon:ArrowDownUp,match:(c:any)=>c.category==='Unit converters'},
+ {name:'Utility Calculators',icon:Zap,match:(c:any)=>['Household','Date & Time','Career & Salary'].includes(c.category)},
+ {name:'Others',icon:Layers,match:(c:any)=>['Education'].includes(c.category)}
+]
+function DirectoryPage(){
+ const location=useLocation()
+ const params=new URLSearchParams(location.search)
+ const [query,setQuery]=useState(params.get('q')??'')
+ const [group,setGroup]=useState('All Calculators')
+ const [page,setPage]=useState(1)
+ const [sort,setSort]=useState('Popular')
+ const pageSize=12
+ const active=directoryGroups.find(g=>g.name===group)??directoryGroups[0]
+ const filtered=calculators.filter(c=>active.match(c)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase()))
+ const sorted=[...filtered].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):0)
+ const pageCount=Math.max(1,Math.ceil(sorted.length/pageSize))
+ const shown=sorted.slice((page-1)*pageSize,page*pageSize)
+ useEffect(()=>setPage(1),[query,group,sort])
+ return <main className="directory-page">
+  <Seo title="All Calculators | CALQUIVA" description="Browse and search all CALQUIVA calculators by category."/>
+  <section className="directory-hero"><div><span className="hero-pill">Explore our calculators</span><h1>All Calculators</h1><p>Find the right calculator for your needs — fast, free and easy to use.</p></div><div className="directory-hero-art"><CalcIcon size={100}/><span>0</span></div></section>
+  <div className="directory-toolbar"><label className="directory-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for calculators..." aria-label="Search all calculators"/>{query&&<button onClick={()=>setQuery('')}><X size={16}/></button>}</label><div className="directory-pills">{directoryGroups.map(g=><button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><g.icon size={15}/>{g.name.replace(' Calculators','')}</button>)}</div></div>
+  <div className="directory-layout"><aside className="category-sidebar"><h3><Layers size={18}/> Categories</h3>{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={17}/><span>{g.name}</span><small>{calculators.filter(g.match).length}</small></button>})}<div className="sidebar-help"><Zap/><b>Need something specific?</b><p>Use search or explore the categories above.</p></div></aside>
+   <section className="directory-results"><div className="results-meta"><span>Showing {sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} of {sorted.length} calculators</span><label>Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option>Popular</option><option>A–Z</option><option>Z–A</option></select></label></div>
+    <div className="directory-cards">{shown.map((c,i)=>{const Icon=cardIcon(c.slug);return <Link to={'/calculator/'+c.slug} className={'directory-card tone-'+(i%6)} key={c.slug}><Icon size={34}/><span><strong>{c.title}</strong><small>{c.description}</small></span><i><ArrowRight size={18}/></i></Link>})}</div>
+    {shown.length===0&&<div className="empty-state">No calculators found. Try a different search.</div>}
+    {pageCount>1&&<div className="pagination"><button disabled={page===1} onClick={()=>setPage(p=>p-1)}><ArrowLeft size={17}/></button>{Array.from({length:pageCount},(_,i)=>i+1).map(n=><button key={n} className={page===n?'active':''} onClick={()=>setPage(n)}>{n}</button>)}<button disabled={page===pageCount} onClick={()=>setPage(p=>p+1)}><ArrowRight size={17}/></button></div>}
+   </section>
+  </div><Footer/>
+ </main>
+}
 const sliderProfiles:Record<string,Record<string,{min:number;max:number;step:number}>>={
   emi:{principal:{min:100000,max:10000000,step:50000},rate:{min:1,max:20,step:.25},months:{min:12,max:360,step:6}},
   sip:{monthly:{min:500,max:50000,step:500},rate:{min:1,max:20,step:.25},years:{min:1,max:40,step:1}},
@@ -181,5 +216,5 @@ function ContentPage({title,children}:{title:string;children:ReactNode}){
  return <main className="content-page"><Seo title={title+' | CALQUIVA'} description={title+' information for CALQUIVA users.'}/><Link to="/" className="back-link"><ArrowLeft size={15}/> Home</Link><div className="content-page-heading"><h1>{title}</h1></div><div className="content-copy">{children}</div><Footer/></main>
 }
 function NotFound(){return <ContentPage title="Page not found"><p>That page isn’t here. Browse the calculator directory to find the tool you need.</p><Link to="/" className="button-primary">Browse calculators <ArrowRight size={16}/></Link></ContentPage>}
-function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<ContentPage title="About CALQUIVA"><p>CALQUIVA is a practical collection of online calculators for everyday maths, education, finance, business and more. We believe a useful calculator should do more than return a number: it should make the method understandable.</p><p>Calculations run in your browser. You can use the tools without creating an account, and the formulas are available alongside the results.</p></ContentPage>}/><Route path="/contact" element={<ContentPage title="Contact"><p>For feedback, corrections or support, email <a href="mailto:hello@calquiva.com">hello@calquiva.com</a>. Include the calculator URL and the steps that produced an unexpected result. Do not email passwords or sensitive personal information.</p></ContentPage>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>CALQUIVA calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:hello@calquiva.com">hello@calquiva.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use CALQUIVA for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>CALQUIVA provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
+function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculators" element={<DirectoryPage/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<ContentPage title="About CALQUIVA"><p>CALQUIVA is a practical collection of online calculators for everyday maths, education, finance, business and more. We believe a useful calculator should do more than return a number: it should make the method understandable.</p><p>Calculations run in your browser. You can use the tools without creating an account, and the formulas are available alongside the results.</p></ContentPage>}/><Route path="/contact" element={<ContentPage title="Contact"><p>For feedback, corrections or support, email <a href="mailto:hello@calquiva.com">hello@calquiva.com</a>. Include the calculator URL and the steps that produced an unexpected result. Do not email passwords or sensitive personal information.</p></ContentPage>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>CALQUIVA calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:hello@calquiva.com">hello@calquiva.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use CALQUIVA for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>CALQUIVA provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
 export default function App(){return <><Header/><Pages/></>}

@@ -35,7 +35,7 @@ function Seo({ title, description }: { title: string; description: string }) {
 }
 
 function Header() {
-  const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
+  const [dark,setDark] = useState(true)
   const [open,setOpen] = useState(false)
   useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
   return <header className="site-header">
@@ -78,13 +78,13 @@ function Home() {
           <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a></div>
         </div>
         <div className="hero-visual" aria-label="Featured CALQUIVA calculators">
-          <a className="showcase-card car-card" href="/calculator/loan-eligibility"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong><small>Drive your future</small></span><span className="showcase-arrow">↗</span></a>
+          <a className="showcase-card car-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong><small>Drive your future</small></span><span className="showcase-arrow">↗</span></a>
           <a className="showcase-card home-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌂</span><span className="showcase-card-copy"><strong>Mortgage<br/>Calculator</strong><small>Plan your dream home</small></span><span className="showcase-arrow">→</span></a>
           <a className="showcase-card savings-card" href="/calculator/sip"><span className="showcase-image"/><span className="showcase-icon">♧</span><span className="showcase-card-copy"><strong>Savings<br/>Calculator</strong><small>Grow your savings</small></span><span className="showcase-arrow">→</span></a>
           <span className="showcase-glow"/>
         </div>
         <a className="scroll-cue" href="#calculators"><span>Scroll to explore</span><i>↓</i></a>
-        <div className="hero-trustbar"><span><b>ϟ</b> Instant Results</span><span><b>♢</b> 100% Free</span><span><b>☆</b> Trusted by Millions</span></div>
+        <div className="hero-trustbar"><span><b>ϟ</b> Instant Results</span><span><b>♢</b> 100% Free</span><span><b>☆</b> Made for Everyone</span></div>
       </section>
 
       <section className="directory-section" id="calculators">

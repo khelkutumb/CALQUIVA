@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { calculators, calculate } from './math'
 
 const run = (slug:string, values:Record<string,number>) => {
@@ -136,5 +136,25 @@ describe('input validation fixes',()=>{
   it('rejects negative weighted-average weights',()=>{
     expect(()=>run('weighted-average',{score1:80,weight1:-1,score2:90,weight2:2})).toThrow(/non-negative/i)
     expect(run('weighted-average',{score1:80,weight1:1,score2:90,weight2:1}).value).toBe(85)
+  })
+})
+
+
+describe('age calculator local calendar handling',()=>{
+  it('does not treat a same-day birthday as future in India before 05:30 IST',()=>{
+    const previousTimezone=process.env.TZ
+    vi.useFakeTimers()
+    process.env.TZ='Asia/Kolkata'
+    vi.setSystemTime(new Date('2026-12-04T22:30:00.000Z'))
+    try {
+      const birthdayToday=Date.parse('2000-12-05T00:00:00Z')
+      expect(run('age',{birthDate:birthdayToday}).value).toBe(26)
+      const birthdayTomorrow=Date.parse('2000-12-06T00:00:00Z')
+      expect(()=>run('age',{birthDate:birthdayTomorrow})).toThrow(/future/i)
+    } finally {
+      vi.useRealTimers()
+      if(previousTimezone===undefined) delete process.env.TZ
+      else process.env.TZ=previousTimezone
+    }
   })
 })

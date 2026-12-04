@@ -77,7 +77,7 @@ function Header() {
 }
 function Footer(){return <footer className="site-footer">
   <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link></div>
-  <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
+  <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link><a href="mailto:khelkutumb@gmail.com?subject=CALQUIVA%20support">Email support</a></div>
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 

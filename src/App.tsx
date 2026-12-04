@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen,
   Calculator, Check,
@@ -77,10 +77,8 @@ function QuickPercent() {
 function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
-  const navigate=useNavigate()
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug})),[visible])
-  const openGalleryItem=useCallback((index:number)=>{const item=visible[index];if(item)navigate('/calculator/'+item.slug)},[navigate,visible])
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
@@ -89,21 +87,21 @@ function Home() {
           
           <h1>Numbers.<br/><em>Made clear.</em></h1>
           <p>Useful calculators. Clear results. No guesswork.</p>
-          <div className="hero-actions"><a href="#calculators" className="button-primary">Explore calculators <ArrowRight size={17}/></a><span className="hero-assurance"><ShieldCheck size={15}/> Free · Private · No sign-up</span></div>
+          <div className="hero-actions"><a href="#calculators" className="button-primary">Find your calculator <ArrowRight size={17}/></a><span className="hero-assurance"><ShieldCheck size={15}/> Free to use · No account needed</span></div>
         </div>
         <div className="hero-demo"><QuickPercent/></div>
         
       </section>
 
       <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><h2>Find a calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>unique tools available</span></div></div>
+        <div className="directory-heading"><div><span className="section-kicker">THE TOOLBOX</span><h2>What are we working out?</h2><p>Pick a tool, enter your numbers, and get a clear answer.</p></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
         <div className="gallery-category-filter" aria-label="Filter calculators">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'gallery-filter active':'gallery-filter'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-        {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems} bend={2.15} borderRadius={0.045} textColor="#111111" font="600 22px Inter, sans-serif" scrollEase={0.055} scrollSpeed={1.7} onItemClick={openGalleryItem}/></div>}
+        {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems}/></div>}
       </section>
 
       <section className="difference-section" id="why-calquiva">
-        <div className="difference-heading"><h2>More than a number.</h2></div>
+        <div className="difference-heading"><span className="section-kicker">BUILT AROUND CLARITY</span><h2>Not just answers.<br/><em>Understanding.</em></h2><p>Every tool is designed to make the next step easier, not just give you another number.</p></div>
         <div className="difference-list">
           <article className="benefit-card"><BookOpen size={22}/><h3>Clear formulas</h3><p>See how the answer is calculated.</p></article>
           <article className="benefit-card"><SlidersHorizontal size={22}/><h3>Useful controls</h3><p>Change values and compare outcomes.</p></article>

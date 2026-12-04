@@ -1250,3 +1250,9 @@ html[data-theme=light] .content-copy a{color:#714bb3}
  .content-page{padding:40px 18px 0}.content-page h1{font-size:49px}.content-copy{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.showcase-card,.featured-pagination button,.popular-card,.directory-card{transition:none}}
+
+.calculator-intro{align-items:center;justify-content:flex-start;gap:22px}
+.calculator-page-icon{width:104px;height:104px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #4b4652;border-radius:20px;background:linear-gradient(145deg,#17151b,#0b0b0d);color:#d7c1ff}
+.calculator-page-icon svg{filter:drop-shadow(0 7px 12px rgba(176,139,255,.18))}
+html[data-theme=light] .calculator-page-icon{background:linear-gradient(145deg,#fff,#f0eafa);border-color:#ded3eb;color:#7551b2}
+@media(max-width:620px){.calculator-intro{gap:13px}.calculator-page-icon{width:62px;height:62px;border-radius:14px}.calculator-page-icon svg{width:33px;height:33px}}

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import type { PointerEvent, MouseEvent } from 'react'
 
-export type GalleryItem = { text: string; href: string }
+export type GalleryItem = { text: string; href: string; category?: string; description?: string }
 type Props = {
   items: GalleryItem[]
   className?: string
@@ -51,9 +51,10 @@ export function CircularGallery({ items, className = '' }: Props) {
       aria-label="Swipe or drag to browse calculators"
     >
       {items.map((item, index) => <a className="calculator-feature-card" href={item.href} key={item.href} draggable={false}>
-        <span className="feature-card-top"><span>{String(index + 1).padStart(2, '0')}</span><span>CALQUIVA TOOL</span></span>
+        <span className="feature-card-top"><span>{item.category ?? 'CALCULATOR'}</span><span>{String(index + 1).padStart(2, '0')}</span></span>
         <span className="feature-card-orbit" aria-hidden="true"><span>↗</span></span>
         <strong>{item.text}</strong>
+        <span className="feature-card-description">{item.description ?? 'Get a clear result in seconds.'}</span>
         <span className="feature-card-bottom">Open calculator <span aria-hidden="true">↗</span></span>
       </a>)}
     </div>

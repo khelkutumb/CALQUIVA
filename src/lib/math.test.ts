@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculators, calculate } from './math'
+import { calculators, calculate, completedAgeOnCalendarDate } from './math'
 
 const run = (slug:string, values:Record<string,number>) => {
   const definition=calculators.find(c=>c.slug===slug)
@@ -136,5 +136,17 @@ describe('input validation fixes',()=>{
   it('rejects negative weighted-average weights',()=>{
     expect(()=>run('weighted-average',{score1:80,weight1:-1,score2:90,weight2:2})).toThrow(/non-negative/i)
     expect(run('weighted-average',{score1:80,weight1:1,score2:90,weight2:1}).value).toBe(85)
+  })
+})
+
+
+
+describe('age calculator local calendar handling',()=>{
+  it('uses the visitor calendar date rather than the UTC date',()=>{
+    const birthdayToday=new Date('2000-12-05T00:00:00Z')
+    expect(completedAgeOnCalendarDate(birthdayToday,2026,11,5)).toBe(26)
+    expect(completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,5)).toBe(25)
+    expect(()=>completedAgeOnCalendarDate(new Date('2027-01-01T00:00:00Z'),2026,11,5)).toThrow(/future/i)
+    expect(completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,6)).toBe(26)
   })
 })

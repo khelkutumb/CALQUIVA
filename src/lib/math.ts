@@ -18,12 +18,15 @@ const simple = (slug: string, title: string, category: string, description: stri
   ({ slug, title, category, description, formula, fields, calculate: v => { const result = calculate(v); if (!Number.isFinite(result.value)) throw new Error('This calculation is outside the supported numeric range.'); return { ...result, value: round(result.value) } } })
 
 export function completedAgeOnCalendarDate(birth: Date, year: number, month: number, day: number) {
-  let age = year - birth.getUTCFullYear()
-  const beforeBirthday = month < birth.getUTCMonth() || (month === birth.getUTCMonth() && day < birth.getUTCDate())
+  const birthYear = birth.getUTCFullYear()
+  const birthMonth = birth.getUTCMonth()
+  const birthDate = birth.getUTCDate()
+  const isFuture = birthYear > year || (birthYear === year && birthMonth > month) ||
+    (birthYear === year && birthMonth === month && birthDate > day)
+  if (isFuture) throw new Error('Date of birth cannot be in the future.')
+  let age = year - birthYear
+  const beforeBirthday = month < birthMonth || (month === birthMonth && day < birthDate)
   if (beforeBirthday) age--
-  const birthDay = Date.UTC(birth.getUTCFullYear(), birth.getUTCMonth(), birth.getUTCDate())
-  const todayDay = Date.UTC(year, month, day)
-  if (birthDay > todayDay) throw new Error('Date of birth cannot be in the future.')
   return age
 }
 

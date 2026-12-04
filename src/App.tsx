@@ -4,8 +4,8 @@ import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen,
   Calculator, Check,
-  Copy, Menu, Moon, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, Sun, X
+  Copy, Menu, RotateCcw, Search, ShieldCheck,
+  SlidersHorizontal, X
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
 import { CircularGallery } from './Component'
@@ -60,22 +60,6 @@ function Footer(){return <footer className="site-footer">
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
 
-function QuickPercent() {
-  const [amount,setAmount]=useState('2500')
-  const [rate,setRate]=useState('18')
-  const value=(Number(amount)||0)*(Number(rate)||0)/100
-  return <div className="quick-calc">
-    <div className="quick-topline"><span>QUICK CALC</span><span className="live-dot">LIVE</span></div>
-    <div className="quick-title">Find a percentage</div>
-    <div className="quick-fields">
-      <label><span>Amount</span><div className="quick-input"><span>₹</span><input aria-label="Amount" inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} /></div></label>
-      <label><span>Rate</span><div className="quick-input"><input aria-label="Percentage rate" inputMode="decimal" value={rate} onChange={e=>setRate(e.target.value)}/><b>%</b></div></label>
-    </div>
-    <div className="quick-answer"><div><span>YOUR ANSWER</span><strong role="status" aria-live="polite">₹{new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value)}</strong></div><ArrowUpRight size={23}/></div>
-    <Link to="/calculator/percentage" className="quick-link">Open full percentage calculator <ArrowRight size={15}/></Link>
-  </div>
-}
-
 function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
@@ -116,6 +100,14 @@ function Home() {
           <article className="benefit-card"><BookOpen size={22}/><h3>Clear formulas</h3><p>See how the answer is calculated.</p></article>
           <article className="benefit-card"><SlidersHorizontal size={22}/><h3>Useful controls</h3><p>Change values and compare outcomes.</p></article>
           <article className="benefit-card"><ShieldCheck size={22}/><h3>Private by default</h3><p>Your calculations stay in your browser.</p></article>
+        </div>
+      </section>
+      <section className="faq-section" id="faq">
+        <div><span className="section-kicker">GOOD TO KNOW</span><h2>Frequently asked<br/>questions.</h2></div>
+        <div className="faq-list">
+          <article><h3>Are CALQUIVA calculators free?</h3><p>Yes. The calculators are free to use, with no account required.</p></article>
+          <article><h3>Are my calculations private?</h3><p>Calculator inputs and calculations run in your browser and are not sent to an account.</p></article>
+          <article><h3>Can I use the results for financial decisions?</h3><p>Use estimates as a starting point. Check assumptions, rates and applicable terms before making a financial decision.</p></article>
         </div>
       </section>
       <section className="closing-strip"><div><span>CALQUIVA</span><h2>Make better sense<br/>of your numbers.</h2></div><a href="#calculators" className="button-light">Find a calculator <ArrowUpRight size={17}/></a></section>

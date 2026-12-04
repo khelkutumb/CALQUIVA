@@ -1279,3 +1279,86 @@ html[data-theme=light] .contact-panel form small{color:#81778c}
 @media(max-width:620px){.contact-panel{grid-template-columns:1fr;gap:22px;padding:38px 17px}.contact-panel h1{font-size:52px}.contact-panel>div>p{font-size:12px}.contact-panel form{padding:17px}}
 
 .featured-stage{transition:transform .22s ease-out}.featured-carousel.is-dragging .featured-stage{transition:none}
+
+
+/* CALQUIVA MONOCHROME DESIGN SYSTEM — all surfaces and components */
+:root{
+  color:#111111;background:#ffffff;
+  --page:#ffffff;--paper:#ffffff;--paper-soft:#f3f3f3;--ink:#111111;
+  --muted:#555555;--quiet:#777777;--line:#e2e2e2;--line-strong:#bdbdbd;
+  --accent:#111111;--accent-strong:#000000;--accent-soft:#eeeeee;
+  --coral:#555555;--mint:#e7e7e7;--lavender:#ededed;--yellow:#dedede;
+  --shadow:0 18px 50px rgba(0,0,0,.07);--shadow-small:0 8px 24px rgba(0,0,0,.045);
+  color-scheme:light;
+}
+html[data-theme=dark]{
+  --page:#090909;--paper:#111111;--paper-soft:#1a1a1a;--ink:#f5f5f5;
+  --muted:#b8b8b8;--quiet:#888888;--line:#292929;--line-strong:#444444;
+  --accent:#f5f5f5;--accent-strong:#ffffff;--accent-soft:#242424;
+  --coral:#bdbdbd;--mint:#292929;--lavender:#252525;--yellow:#303030;
+  --shadow:0 18px 50px rgba(0,0,0,.34);--shadow-small:0 8px 24px rgba(0,0,0,.24);
+  color-scheme:dark;
+}
+body{background:var(--page);color:var(--ink)}
+::selection{background:var(--ink);color:var(--page)}
+:focus-visible{outline-color:var(--ink)}
+.brand-symbol,.button-primary,.button-primary:hover,.gallery-filter.active{
+  background:var(--ink)!important;color:var(--page)!important;border-color:var(--ink)!important;
+  box-shadow:none!important;
+}
+.brand-period,.hero h1 em,.hero-eyebrow,.section-kicker,.tool-count strong,
+.quick-answer,.quick-answer strong,.quick-link:hover,.nav a:hover,
+.gallery-filter:hover,.feature-card-bottom span{color:var(--ink)}
+.hero:before,.hero:after{background:radial-gradient(circle,#e9e9e9,transparent 70%)}
+html[data-theme=dark] .hero:before,html[data-theme=dark] .hero:after{
+  background:radial-gradient(circle,#292929,transparent 70%)
+}
+.hero-eyebrow>span,.live-dot:before{background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 12%,transparent)}
+.live-dot,.hero-assurance svg{color:var(--muted)}
+.quick-calc,.quick-answer,.quick-input,.directory-search,.gallery-filter,
+.gallery-filter.active,.icon-button,.theme-toggle,.button-outline,.button-light{
+  border-color:var(--line-strong);
+}
+.quick-calc:before{background:var(--paper-soft);opacity:1}
+.quick-answer{background:var(--accent-soft);color:var(--ink)}
+.quick-answer strong{color:var(--ink)}
+.button-primary{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.button-primary:hover{background:#333!important;border-color:#333!important;color:#fff!important}
+html[data-theme=dark] .button-primary:hover{background:#d9d9d9!important;color:#080808!important;border-color:#d9d9d9!important}
+.button-outline,.button-light{background:transparent;color:var(--ink)}
+.button-outline:hover,.icon-button:hover,.theme-toggle:hover{background:var(--paper-soft);color:var(--ink);border-color:var(--ink)}
+.gallery-filter.active{background:var(--ink);color:var(--page)}
+.calculator-feature-card,.calculator-feature-card:nth-child(5n+2),
+.calculator-feature-card:nth-child(5n+3),.calculator-feature-card:nth-child(5n+4),
+.calculator-feature-card:nth-child(5n){
+  background:var(--paper-soft)!important;color:var(--ink)!important;
+  border:1px solid var(--line)!important;box-shadow:var(--shadow-small)!important;
+}
+html[data-theme=dark] .calculator-feature-card,
+html[data-theme=dark] .calculator-feature-card:nth-child(5n+2),
+html[data-theme=dark] .calculator-feature-card:nth-child(5n+3),
+html[data-theme=dark] .calculator-feature-card:nth-child(5n+4),
+html[data-theme=dark] .calculator-feature-card:nth-child(5n){
+  background:#171717!important;color:#f2f2f2!important;border-color:#303030!important;
+}
+.calculator-feature-card:after{opacity:.08}
+.feature-card-orbit span{background:color-mix(in srgb,var(--page) 70%,transparent)}
+.popular-card,.directory-card,.tone-0,.tone-1,.tone-2,.tone-3,.tone-4,.tone-5{
+  background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+.popular-card svg,.directory-card svg,.trust-strip svg{color:var(--ink)!important}
+.trust-strip,.popular-section,.directory-section,.difference-section,
+.directory-page,.calculator-page,.content-page,.site-footer,.site-header{
+  background:var(--page);color:var(--ink);border-color:var(--line);
+}
+.directory-hero,.directory-hero-art,.sidebar-help,.result-card,.calculator-panel,
+.formula-card,.faq-item,.content-card{background:var(--paper-soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.directory-pills button.active,.category-sidebar button.active{
+  background:var(--ink)!important;color:var(--page)!important;border-color:var(--ink)!important;
+}
+.result-figure,.result-value,.calculator-result strong{color:var(--ink)!important}
+input,select,textarea{background:var(--paper);color:var(--ink);border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--quiet)}
+svg{color:inherit}
+.site-header{backdrop-filter:blur(18px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

@@ -145,7 +145,8 @@ describe('age calculator local calendar handling',()=>{
   it('uses the visitor calendar date rather than the UTC date',()=>{
     const birthdayToday=new Date('2000-12-05T00:00:00Z')
     expect(completedAgeOnCalendarDate(birthdayToday,2026,11,5)).toBe(26)
-    expect(()=>completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,5)).toThrow(/future/i)
+    expect(completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,5)).toBe(25)
+    expect(()=>completedAgeOnCalendarDate(new Date('2027-01-01T00:00:00Z'),2026,11,5)).toThrow(/future/i)
     expect(completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,6)).toBe(26)
   })
 })

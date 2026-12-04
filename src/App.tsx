@@ -35,7 +35,7 @@ function Seo({ title, description }: { title: string; description: string }) {
 }
 
 function Header() {
-  const [dark,setDark] = useState(true)
+  const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
   const [open,setOpen] = useState(false)
   useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
   return <header className="site-header">
@@ -43,8 +43,6 @@ function Header() {
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
       <Link to="/#calculators" onClick={()=>setOpen(false)}>Calculators</Link>
       <Link to="/about" onClick={()=>setOpen(false)}>About</Link>
-      <Link to="/#why-calquiva" onClick={()=>setOpen(false)}>Features</Link>
-      <Link to="/#faq" onClick={()=>setOpen(false)}>FAQ</Link>
       <button className="mobile-theme-toggle" onClick={()=>setDark(!dark)}>{dark?'Switch to light':'Switch to dark'} mode</button>
     </nav>
     <div className="header-actions">
@@ -55,7 +53,7 @@ function Header() {
 }
 
 function Footer(){return <footer className="site-footer">
-  <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol"><Calculator size={17}/></span><span>calquiva<span className="brand-period">.</span></span></Link><p>Numbers, with the working shown.</p></div>
+  <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link></div>
   <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
   <span className="footer-copy">© {new Date().getFullYear()} CALQUIVA</span>
 </footer>}
@@ -64,7 +62,7 @@ function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
-  const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug})),[visible])
+  const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug,category:item.category,description:item.description})),[visible])
   return <>
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
@@ -74,43 +72,25 @@ function Home() {
         <div className="hero-copy-block">
           <span className="hero-pill">Smart Tools. Simple Answers.</span>
           <h1>Calculate<br/>Smarter with<br/><em>CALQUIVA</em></h1>
-          <p>Premium calculators for everyday needs — fast, beautiful, and effortless.</p>
+          <p>Fast, clear calculators for everyday decisions.</p>
           <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a></div>
         </div>
         <div className="hero-visual" aria-label="Featured CALQUIVA calculators">
-          <a className="showcase-card car-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong><small>Drive your future</small></span><span className="showcase-arrow">↗</span></a>
-          <a className="showcase-card home-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌂</span><span className="showcase-card-copy"><strong>Mortgage<br/>Calculator</strong><small>Plan your dream home</small></span><span className="showcase-arrow">→</span></a>
-          <a className="showcase-card savings-card" href="/calculator/sip"><span className="showcase-image"/><span className="showcase-icon">♧</span><span className="showcase-card-copy"><strong>Savings<br/>Calculator</strong><small>Grow your savings</small></span><span className="showcase-arrow">→</span></a>
+          <a className="showcase-card car-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong></span><span className="showcase-arrow">↗</span></a>
+          <a className="showcase-card home-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌂</span><span className="showcase-card-copy"><strong>Mortgage<br/>Calculator</strong></span><span className="showcase-arrow">→</span></a>
+          <a className="showcase-card savings-card" href="/calculator/sip"><span className="showcase-image"/><span className="showcase-icon">♧</span><span className="showcase-card-copy"><strong>Savings<br/>Calculator</strong></span><span className="showcase-arrow">→</span></a>
           <span className="showcase-glow"/>
         </div>
-        <a className="scroll-cue" href="#calculators"><span>Scroll to explore</span><i>↓</i></a>
-        <div className="hero-trustbar"><span><b>ϟ</b> Instant Results</span><span><b>♢</b> 100% Free</span><span><b>☆</b> Made for Everyone</span></div>
+        <div className="hero-trustbar"><span><b>ϟ</b> Instant results</span><span><b>♢</b> Free to use</span><span><b>☆</b> No sign-up</span></div>
       </section>
 
       <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><span className="section-kicker">THE TOOLBOX</span><h2>What are we working out?</h2><p>Pick a tool, enter your numbers, and get a clear answer.</p></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
+        <div className="directory-heading"><div><span className="section-kicker">CALCULATOR LIBRARY</span><h2>Find your calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
         <div className="gallery-category-filter" aria-label="Filter calculators">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'gallery-filter active':'gallery-filter'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems}/></div>}
       </section>
 
-      <section className="difference-section" id="why-calquiva">
-        <div className="difference-heading"><span className="section-kicker">BUILT AROUND CLARITY</span><h2>Not just answers.<br/><em>Understanding.</em></h2><p>Every tool is designed to make the next step easier, not just give you another number.</p></div>
-        <div className="difference-list">
-          <article className="benefit-card"><BookOpen size={22}/><h3>Clear formulas</h3><p>See how the answer is calculated.</p></article>
-          <article className="benefit-card"><SlidersHorizontal size={22}/><h3>Useful controls</h3><p>Change values and compare outcomes.</p></article>
-          <article className="benefit-card"><ShieldCheck size={22}/><h3>Private by default</h3><p>Your calculations stay in your browser.</p></article>
-        </div>
-      </section>
-      <section className="faq-section" id="faq">
-        <div><span className="section-kicker">GOOD TO KNOW</span><h2>Frequently asked<br/>questions.</h2></div>
-        <div className="faq-list">
-          <article><h3>Are CALQUIVA calculators free?</h3><p>Yes. The calculators are free to use, with no account required.</p></article>
-          <article><h3>Are my calculations private?</h3><p>Calculator inputs and calculations run in your browser and are not sent to an account.</p></article>
-          <article><h3>Can I use the results for financial decisions?</h3><p>Use estimates as a starting point. Check assumptions, rates and applicable terms before making a financial decision.</p></article>
-        </div>
-      </section>
-      <section className="closing-strip"><div><span>CALQUIVA</span><h2>Make better sense<br/>of your numbers.</h2></div><a href="#calculators" className="button-light">Find a calculator <ArrowUpRight size={17}/></a></section>
     </main>
     <Footer/>
   </>

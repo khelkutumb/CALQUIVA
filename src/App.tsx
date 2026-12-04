@@ -20,16 +20,34 @@ function Seo({ title, description }: { title: string; description: string }) {
       el.setAttribute('content', content)
     }
     setMeta('description', description)
-    setMeta('robots', 'index,follow')
+    setMeta('robots', 'index,follow,max-image-preview:large')
+    const baseUrl = 'https://calquiva.pages.dev'
+    const canonicalUrl = baseUrl + location.pathname
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel','canonical'); document.head.appendChild(canonical) }
-    canonical.setAttribute('href', window.location.origin + location.pathname)
-    let og = document.querySelector('meta[property="og:title"]')
-    if (!og) { og=document.createElement('meta');og.setAttribute('property','og:title');document.head.appendChild(og) }
-    og.setAttribute('content',title)
-    let ogd = document.querySelector('meta[property="og:description"]')
-    if (!ogd) { ogd=document.createElement('meta');ogd.setAttribute('property','og:description');document.head.appendChild(ogd) }
-    ogd.setAttribute('content',description)
+    canonical.setAttribute('href', canonicalUrl)
+    const setProperty = (property:string, content:string) => {
+      let el = document.querySelector(`meta[property="${property}"]`)
+      if (!el) { el=document.createElement('meta');el.setAttribute('property',property);document.head.appendChild(el) }
+      el.setAttribute('content',content)
+    }
+    setProperty('og:type','website')
+    setProperty('og:site_name','CALQUIVA')
+    setProperty('og:title',title)
+    setProperty('og:description',description)
+    setProperty('og:url',canonicalUrl)
+    setMeta('twitter:card','summary')
+    setMeta('twitter:title',title)
+    setMeta('twitter:description',description)
+    const schemaId = 'calquiva-page-schema'
+    document.getElementById(schemaId)?.remove()
+    const schema = document.createElement('script')
+    schema.id = schemaId
+    schema.type = 'application/ld+json'
+    schema.textContent = JSON.stringify(location.pathname.startsWith('/calculator/')
+      ? { '@context':'https://schema.org', '@type':'SoftwareApplication', name:title.split(' — ')[0], applicationCategory:'UtilitiesApplication', operatingSystem:'Any', description, offers:{ '@type':'Offer', price:'0', priceCurrency:'INR' }, url:canonicalUrl, publisher:{ '@type':'Organization', name:'CALQUIVA', email:'khelkutumb@gmail.com' } }
+      : { '@context':'https://schema.org', '@type':'WebPage', name:title, description, url:canonicalUrl, isPartOf:{ '@type':'WebSite', name:'CALQUIVA', url:baseUrl } })
+    document.head.appendChild(schema)
   }, [title, description, location.pathname])
   return null
 }
@@ -222,8 +240,8 @@ function ContactPage(){
  const [name,setName]=useState('')
  const [email,setEmail]=useState('')
  const [message,setMessage]=useState('')
- const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('CALQUIVA website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:hello@calquiva.com?subject='+subject+'&body='+body}
- return <main className="contact-page"><Seo title="Contact CALQUIVA" description="Contact CALQUIVA with feedback, corrections or support requests."/><section className="contact-panel"><div><span className="hero-pill">We’re here to help</span><h1>Contact Us</h1><p>Have a question or spotted something that needs fixing? Send us a message.</p><div className="contact-direct"><span>EMAIL</span><a href="mailto:hello@calquiva.com">hello@calquiva.com</a></div></div><form onSubmit={submit}><label>Your Name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label>Your Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Your Message<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help?"/></label><button className="button-primary" type="submit">Send Message <ArrowRight size={16}/></button><small>This opens your email app to send the message.</small></form></section><Footer/></main>
+ const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('CALQUIVA website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:khelkutumb@gmail.com?subject='+subject+'&body='+body}
+ return <main className="contact-page"><Seo title="Contact CALQUIVA" description="Contact CALQUIVA with feedback, corrections or support requests."/><section className="contact-panel"><div><span className="hero-pill">We’re here to help</span><h1>Contact Us</h1><p>Have a question or spotted something that needs fixing? Send us a message.</p><div className="contact-direct"><span>EMAIL</span><a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a></div></div><form onSubmit={submit}><label>Your Name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label>Your Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Your Message<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help?"/></label><button className="button-primary" type="submit">Send Message <ArrowRight size={16}/></button><small>This opens your email app to send the message.</small></form></section><Footer/></main>
 }
 function AboutPage(){
  return <main className="about-page"><Seo title="About CALQUIVA" description="Learn about CALQUIVA's free, privacy-conscious calculator platform."/>
@@ -232,5 +250,5 @@ function AboutPage(){
  </main>
 }
 function NotFound(){return <ContentPage title="Page not found"><p>That page isn’t here. Browse the calculator directory to find the tool you need.</p><Link to="/" className="button-primary">Browse calculators <ArrowRight size={16}/></Link></ContentPage>}
-function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculators" element={<DirectoryPage/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>CALQUIVA calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:hello@calquiva.com">hello@calquiva.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use CALQUIVA for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>CALQUIVA provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
+function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculators" element={<DirectoryPage/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>CALQUIVA calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use CALQUIVA for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>CALQUIVA provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
 export default function App(){return <><Header/><Pages/></>}

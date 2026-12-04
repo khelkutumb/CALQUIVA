@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Receipt,
   Calculator, Check,
   Copy, Menu, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, X, Sun, Moon, ChevronDown, HeartPulse, Percent, CalendarDays, Wallet, Ruler, BriefcaseBusiness, ArrowDownUp, Grid2X2, Sigma, Landmark, Activity, Zap, Shield, Star, Globe, Clock, PiggyBank, House, Calculator as CalcIcon, Layers, TrendingUp, Banknote
+  SlidersHorizontal, X, Sun, Moon, HeartPulse, Percent, CalendarDays, Wallet, Ruler, BriefcaseBusiness, ArrowDownUp, Grid2X2, Sigma, Landmark, Activity, Zap, Shield, Star, Globe, Clock, PiggyBank, House, Calculator as CalcIcon, Layers, TrendingUp, Banknote
 } from 'lucide-react'
 import { calculators, calculate } from './lib/math'
 import { FeaturedCarousel } from './Component'
@@ -45,18 +45,14 @@ function Header() {
   return <header className="site-header">
     <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
-      <Link to="/" className={navClass('/')} onClick={()=>setOpen(false)}>Home</Link>
-      <Link to="/calculators" className={navClass('/calculators')} onClick={()=>setOpen(false)}>Calculators <ChevronDown size={13}/></Link>
-      <a href="/calculators?type=tools" onClick={()=>setOpen(false)}>Tools <ChevronDown size={13}/></a>
-      <Link to="/about" onClick={()=>setOpen(false)}>Resources <ChevronDown size={13}/></Link>
+      <Link to="/calculators" className={navClass('/calculators')} onClick={()=>setOpen(false)}>Calculators</Link>
       <Link to="/about" className={navClass('/about')} onClick={()=>setOpen(false)}>About</Link>
-      <Link to="/contact" className={navClass('/contact')} onClick={()=>setOpen(false)}>Help</Link>
+      <Link to="/contact" className={navClass('/contact')} onClick={()=>setOpen(false)}>Contact</Link>
     </nav>
     <div className="header-actions">
       <label className="header-search"><Search size={17}/><input value={search} onChange={e=>updateSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')window.location.href='/calculators?q='+encodeURIComponent(search)}} placeholder="Search calculators..." aria-label="Search calculators"/>{search&&<button type="button" onClick={()=>updateSearch('')} aria-label="Clear search"><X size={14}/></button>}</label>
       <span className="header-separator"/>
       <button className="theme-toggle" type="button" onClick={()=>setDark(!dark)} aria-label={dark?'Switch to light mode':'Switch to dark mode'}>{dark?<Sun size={20}/>:<Moon size={20}/>}</button>
-      <Link className="header-cta" to="/calculators">Get Started <ArrowRight size={14}/></Link>
       <button className="icon-button mobile-menu" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>

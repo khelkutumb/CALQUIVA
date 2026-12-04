@@ -184,6 +184,8 @@ function CalculatorPage(){
     <div className="calculator-breadcrumb"><Link to="/#calculators"><ArrowLeft size={15}/> All calculators</Link><span>/</span><span>{definition.category}</span></div>
     <div className="calculator-intro"><div className="calculator-intro-copy"><span className="tool-category-label">{definition.category}</span><h1>{definition.title}</h1><p>{definition.description}</p><div className="calculator-assurances"><span><Check size={14}/> Instant calculation</span><span><ShieldCheck size={14}/> Private by default</span></div></div></div>
 
+    <div className="calculator-detail-layout">
+    <div className="calculator-main-column">
     <div className="calculator-workspace">
       <section className="input-surface">
         <div className="surface-heading"><div><h2>Your numbers</h2></div><button className="reset-button" type="button" onClick={reset}><RotateCcw size={14}/> Reset</button></div>
@@ -202,10 +204,14 @@ function CalculatorPage(){
       </section>
     </div>
 
-    <section className="explain-section">
-      <div className="explain-heading"><h2>How it works</h2><p>Formula and assumptions, always visible.</p></div>
-      <div className="formula-card"><div className="formula-card-top"><span>FORMULA</span><span>METHOD</span></div><p>{definition.formula}</p><div className="formula-divider"/><div className="formula-card-bottom"><span>Always check units and assumptions before relying on an estimate.</span><BookOpen size={18}/></div></div>
-    </section>
+    <section className="calculator-about"><h2>About {definition.title}</h2><p>{definition.description} Use the fields above to enter your values and calculate a result. The formula below shows the method used by this tool.</p><div className="calculator-about-points"><span><Check/> Quick and easy</span><span><Check/> Clear result</span><span><Check/> Private by default</span></div></section>
+    </div>
+    <aside className="calculator-reference-column">
+      <section className="reference-card formula-reference"><h2><BookOpen/> Formula</h2><p>{definition.formula}</p></section>
+      <section className="reference-card steps-reference"><h2><Layers/> How It Works</h2><ol><li><span>1</span> Enter the required values.</li><li><span>2</span> Select Calculate result.</li><li><span>3</span> Review the result and breakdown.</li></ol></section>
+      <section className="reference-card privacy-reference"><h2><ShieldCheck/> Private by default</h2><p>Your calculation runs in this browser. Inputs are not saved to a personal history.</p></section>
+    </aside>
+    </div>
 
     <section className="related-section"><div><h2>Related calculators</h2></div><div className="related-list">{calculators.filter(c=>c.category===definition.category&&c.slug!==definition.slug).slice(0,4).map(c=><Link to={'/calculator/'+c.slug} key={c.slug}><span>{c.title}</span><ArrowUpRight size={17}/></Link>)}</div></section>
     <Footer/>

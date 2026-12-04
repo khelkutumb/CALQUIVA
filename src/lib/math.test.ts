@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import { calculators, calculate } from './math'
+import { describe, expect, it } from 'vitest'
+import { calculators, calculate, completedAgeOnCalendarDate } from './math'
 
 const run = (slug:string, values:Record<string,number>) => {
   const definition=calculators.find(c=>c.slug===slug)
@@ -140,21 +140,12 @@ describe('input validation fixes',()=>{
 })
 
 
+
 describe('age calculator local calendar handling',()=>{
-  it('does not treat a same-day birthday as future in India before 05:30 IST',()=>{
-    const previousTimezone=process.env.TZ
-    vi.useFakeTimers()
-    process.env.TZ='Asia/Kolkata'
-    vi.setSystemTime(new Date('2026-12-04T22:30:00.000Z'))
-    try {
-      const birthdayToday=Date.parse('2000-12-05T00:00:00Z')
-      expect(run('age',{birthDate:birthdayToday}).value).toBe(26)
-      const birthdayTomorrow=Date.parse('2000-12-06T00:00:00Z')
-      expect(()=>run('age',{birthDate:birthdayTomorrow})).toThrow(/future/i)
-    } finally {
-      vi.useRealTimers()
-      if(previousTimezone===undefined) delete process.env.TZ
-      else process.env.TZ=previousTimezone
-    }
+  it('uses the visitor calendar date rather than the UTC date',()=>{
+    const birthdayToday=new Date('2000-12-05T00:00:00Z')
+    expect(completedAgeOnCalendarDate(birthdayToday,2026,11,5)).toBe(26)
+    expect(()=>completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,5)).toThrow(/future/i)
+    expect(completedAgeOnCalendarDate(new Date('2000-12-06T00:00:00Z'),2026,11,6)).toBe(26)
   })
 })

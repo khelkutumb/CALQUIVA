@@ -1277,3 +1277,5 @@ html[data-theme=light] .contact-panel form label{color:#332841}
 html[data-theme=light] .contact-panel form input,html[data-theme=light] .contact-panel form textarea{background:#faf8fc;border-color:#ded7e6;color:#241c30}
 html[data-theme=light] .contact-panel form small{color:#81778c}
 @media(max-width:620px){.contact-panel{grid-template-columns:1fr;gap:22px;padding:38px 17px}.contact-panel h1{font-size:52px}.contact-panel>div>p{font-size:12px}.contact-panel form{padding:17px}}
+
+.featured-stage{transition:transform .22s ease-out}.featured-carousel.is-dragging .featured-stage{transition:none}

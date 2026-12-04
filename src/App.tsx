@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { ReactNode, FormEvent } from 'react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Receipt,
@@ -226,7 +226,7 @@ function ContactPage(){
  const [name,setName]=useState('')
  const [email,setEmail]=useState('')
  const [message,setMessage]=useState('')
- const submit=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('CALQUIVA website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:hello@calquiva.com?subject='+subject+'&body='+body}
+ const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('CALQUIVA website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:hello@calquiva.com?subject='+subject+'&body='+body}
  return <main className="contact-page"><Seo title="Contact CALQUIVA" description="Contact CALQUIVA with feedback, corrections or support requests."/><section className="contact-panel"><div><span className="hero-pill">We’re here to help</span><h1>Contact Us</h1><p>Have a question or spotted something that needs fixing? Send us a message.</p><div className="contact-direct"><span>EMAIL</span><a href="mailto:hello@calquiva.com">hello@calquiva.com</a></div></div><form onSubmit={submit}><label>Your Name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label>Your Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Your Message<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help?"/></label><button className="button-primary" type="submit">Send Message <ArrowRight size={16}/></button><small>This opens your email app to send the message.</small></form></section><Footer/></main>
 }
 function AboutPage(){

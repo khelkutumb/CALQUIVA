@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import type { PointerEvent, MouseEvent } from 'react'
 
 export type GalleryItem = { text: string; href: string }
 type Props = {
@@ -13,7 +14,7 @@ export function CircularGallery({ items, className = '' }: Props) {
   const startX = useRef(0)
   const startScroll = useRef(0)
 
-  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     dragging.current = true
     moved.current = false
@@ -28,7 +29,7 @@ export function CircularGallery({ items, className = '' }: Props) {
     if (moved.current) rail.current.scrollLeft = startScroll.current - delta
   }
   const onPointerUp = () => { dragging.current = false }
-  const onClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
     if (moved.current) {
       event.preventDefault()
       event.stopPropagation()

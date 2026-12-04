@@ -44,7 +44,7 @@ export function CircularGallery({ items, className = '' }: Props) {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     dragging.current = true; moved.current = false; startX.current = event.clientX
     startScroll.current = rail.current?.scrollLeft ?? 0
-    rail.current?.classList.add('is-dragging'); rail.current?.setPointerCapture(event.pointerId)
+    rail.current?.classList.add('is-dragging')
   }
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!dragging.current || !rail.current) return
@@ -94,13 +94,13 @@ export function FeaturedCarousel() {
   const [drag, setDrag] = useState(false)
   const previous = () => setActive(v => (v - 1 + featured.length) % featured.length)
   const next = () => setActive(v => (v + 1) % featured.length)
-  const onDown = (e: PointerEvent<HTMLDivElement>) => { start.current=e.clientX; moved.current=false; setDrag(true); e.currentTarget.setPointerCapture(e.pointerId) }
+  const onDown = (e: PointerEvent<HTMLDivElement>) => { start.current=e.clientX; moved.current=false; setDrag(true) }
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
     if(start.current!==null){const dx=e.clientX-start.current;if(Math.abs(dx)>42){moved.current=true;dx<0?next():previous()}}
     start.current=null;setDrag(false)
   }
   const items = [-1,0,1].map(offset => ({ offset, item: featured[(active+offset+featured.length)%featured.length] }))
-  return <div className={'featured-carousel'+(drag?' is-dragging':'')} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={()=>{start.current=null;setDrag(false)}}>
+  return <div className={'featured-carousel'+(drag?' is-dragging':'')} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={()=>{start.current=null;setDrag(false)}} onClickCapture={e=>{if(moved.current){e.preventDefault();e.stopPropagation();moved.current=false}}}>
     <button className="featured-arrow featured-prev" type="button" aria-label="Previous featured calculator" onClick={previous}><ArrowLeft size={19}/></button>
     <div className="featured-stage">
       {items.map(({offset,item})=><a key={item.image} href={item.href} className={'showcase-card '+(offset===0?'is-active':'')+' position-'+(offset<0?'left':offset>0?'right':'center')+' image-'+item.image} onClick={e=>{if(moved.current){e.preventDefault();moved.current=false}}}>

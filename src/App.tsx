@@ -5,10 +5,10 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen,
   Calculator, Check,
   Copy, Menu, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, X
+  SlidersHorizontal, X, Sun, Moon, Home as HomeIcon, ChevronDown
 } from 'lucide-react'
 import { calculators, categories, calculate } from './lib/math'
-import { CircularGallery } from './Component'
+import { CircularGallery, FeaturedCarousel } from './Component'
 
 function Seo({ title, description }: { title: string; description: string }) {
   const location = useLocation()
@@ -37,21 +37,28 @@ function Seo({ title, description }: { title: string; description: string }) {
 function Header() {
   const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
   const [open,setOpen] = useState(false)
+  const [search,setSearch] = useState('')
   useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
+  const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calquiva-search',{detail:value}))}
   return <header className="site-header">
     <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
-      <Link to="/#calculators" onClick={()=>setOpen(false)}>Calculators</Link>
+      <Link to="/" className="nav-home" onClick={()=>setOpen(false)}><HomeIcon size={15}/> Home</Link>
+      <a href="/#calculators" onClick={()=>setOpen(false)}>Calculators <ChevronDown size={13}/></a>
+      <a href="/#calculators" onClick={()=>setOpen(false)}>Tools <ChevronDown size={13}/></a>
+      <Link to="/about" onClick={()=>setOpen(false)}>Resources</Link>
       <Link to="/about" onClick={()=>setOpen(false)}>About</Link>
-      <button className="mobile-theme-toggle" onClick={()=>setDark(!dark)}>{dark?'Switch to light':'Switch to dark'} mode</button>
+      <Link to="/contact" onClick={()=>setOpen(false)}>Help</Link>
     </nav>
     <div className="header-actions">
+      <label className="header-search"><Search size={17}/><input value={search} onChange={e=>updateSearch(e.target.value)} placeholder="Search calculators..." aria-label="Search calculators"/>{search&&<button type="button" onClick={()=>updateSearch('')} aria-label="Clear search"><X size={14}/></button>}</label>
+      <span className="header-separator"/>
+      <button className="theme-toggle" type="button" onClick={()=>setDark(!dark)} aria-label={dark?'Switch to light mode':'Switch to dark mode'}>{dark?<Sun size={20}/>:<Moon size={20}/>}</button>
       <a className="header-cta" href="/#calculators">Get Started <ArrowRight size={15}/></a>
       <button className="icon-button mobile-menu" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>
 }
-
 function Footer(){return <footer className="site-footer">
   <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link></div>
   <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link></div>
@@ -61,6 +68,7 @@ function Footer(){return <footer className="site-footer">
 function Home() {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('All')
+  useEffect(()=>{const handler=(event:Event)=>setQuery((event as CustomEvent<string>).detail);window.addEventListener('calquiva-search',handler);return()=>window.removeEventListener('calquiva-search',handler)},[])
   const visible=useMemo(()=>calculators.filter(c=>(category==='All'||c.category===category)&&(c.title+' '+c.description+' '+c.category).toLowerCase().includes(query.toLowerCase())),[query,category])
   const galleryItems=useMemo(()=>visible.map(item=>({text:item.title,href:'/calculator/'+item.slug,category:item.category,description:item.description})),[visible])
   return <>
@@ -70,22 +78,17 @@ function Home() {
         <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
         <span className="hero-planet planet-one"/><span className="hero-planet planet-two"/><span className="hero-planet planet-three"/>
         <div className="hero-copy-block">
-          <span className="hero-pill">Smart Tools. Simple Answers.</span>
+          <span className="hero-pill">ϟ &nbsp; Fast · Accurate · Free</span>
           <h1>Calculate<br/>Smarter with<br/><em>CALQUIVA</em></h1>
-          <p>Fast, clear calculators for everyday decisions.</p>
-          <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a></div>
+          <p>Premium calculators for everyday needs — students, professionals and everyone.</p>
+          <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a><Link to="/about" className="button-outline">Learn More <ArrowUpRight size={16}/></Link></div>
         </div>
-        <div className="hero-visual" aria-label="Featured CALQUIVA calculators">
-          <a className="showcase-card car-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong></span><span className="showcase-arrow">↗</span></a>
-          <a className="showcase-card home-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌂</span><span className="showcase-card-copy"><strong>Mortgage<br/>Calculator</strong></span><span className="showcase-arrow">→</span></a>
-          <a className="showcase-card savings-card" href="/calculator/sip"><span className="showcase-image"/><span className="showcase-icon">♧</span><span className="showcase-card-copy"><strong>Savings<br/>Calculator</strong></span><span className="showcase-arrow">→</span></a>
-          <span className="showcase-glow"/>
-        </div>
-        <div className="hero-trustbar"><span><b>ϟ</b> Instant results</span><span><b>♢</b> Free to use</span><span><b>☆</b> No sign-up</span></div>
+        <FeaturedCarousel/>
+        <div className="hero-trustbar"><span><b>ϟ</b> Instant results</span><span><b>♢</b> 100% free</span><span><b>☆</b> No sign-up</span></div>
       </section>
 
       <section className="directory-section" id="calculators">
-        <div className="directory-heading"><div><span className="section-kicker">CALCULATOR LIBRARY</span><h2>Find your calculator</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
+        <div className="directory-heading"><div><span className="section-kicker">POPULAR CALCULATORS</span><h2>Tools for every calculation</h2></div><div className="tool-count"><strong>{visible.length}</strong><span>calculators</span></div></div>
         <div className="directory-controls"><label className="directory-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search calculators, topics or tasks…" aria-label="Search calculators"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label></div>
         <div className="gallery-category-filter" aria-label="Filter calculators">{categories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?'gallery-filter active':'gallery-filter'} onClick={()=>setCategory(c)}>{c}</button>)}</div>
         {visible.length===0?<p className="empty-state">No tools found for “{query}”. Try another search.</p>:<div className="calculator-gallery-wrap"><CircularGallery items={galleryItems}/></div>}

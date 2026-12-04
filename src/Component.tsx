@@ -92,17 +92,29 @@ export function FeaturedCarousel() {
   const start = useRef<number | null>(null)
   const moved = useRef(false)
   const [drag, setDrag] = useState(false)
+  const [dragOffset, setDragOffset] = useState(0)
   const previous = () => setActive(v => (v - 1 + featured.length) % featured.length)
   const next = () => setActive(v => (v + 1) % featured.length)
-  const onDown = (e: PointerEvent<HTMLDivElement>) => { start.current=e.clientX; moved.current=false; setDrag(true) }
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if(e.pointerType==='mouse'&&e.button!==0)return
+    start.current=e.clientX;moved.current=false;setDrag(true);setDragOffset(0)
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if(start.current===null)return
+    const dx=e.clientX-start.current
+    if(Math.abs(dx)>5)moved.current=true
+    setDragOffset(Math.max(-90,Math.min(90,dx*.22)))
+  }
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
     if(start.current!==null){const dx=e.clientX-start.current;if(Math.abs(dx)>42){moved.current=true;dx<0?next():previous()}}
-    start.current=null;setDrag(false)
+    start.current=null;setDrag(false);setDragOffset(0)
+    if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
   }
   const items = [-1,0,1].map(offset => ({ offset, item: featured[(active+offset+featured.length)%featured.length] }))
-  return <div className={'featured-carousel'+(drag?' is-dragging':'')} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={()=>{start.current=null;setDrag(false)}} onClickCapture={e=>{if(moved.current){e.preventDefault();e.stopPropagation();moved.current=false}}}>
+  return <div className={'featured-carousel'+(drag?' is-dragging':'')} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>{start.current=null;setDrag(false);setDragOffset(0)}} onClickCapture={e=>{if(moved.current){e.preventDefault();e.stopPropagation();moved.current=false}}}>
     <button className="featured-arrow featured-prev" type="button" aria-label="Previous featured calculator" onClick={previous}><ArrowLeft size={19}/></button>
-    <div className="featured-stage">
+    <div className="featured-stage" style={{transform:`translateX(${dragOffset}px)`}}>
       {items.map(({offset,item})=><a key={item.image} href={item.href} className={'showcase-card '+(offset===0?'is-active':'')+' position-'+(offset<0?'left':offset>0?'right':'center')+' image-'+item.image} onClick={e=>{if(moved.current){e.preventDefault();moved.current=false}}}>
         <span className="showcase-image"/>
         <span className="showcase-icon">{offset===0?'✦':'↗'}</span>

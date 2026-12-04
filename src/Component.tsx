@@ -23,7 +23,7 @@ export function CircularGallery({ items, className = '' }: Props) {
     startScroll.current = rail.current?.scrollLeft ?? 0
     rail.current?.setPointerCapture(event.pointerId)
   }
-  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!dragging.current || !rail.current) return
     const delta = event.clientX - startX.current
     if (Math.abs(delta) > 5) moved.current = true

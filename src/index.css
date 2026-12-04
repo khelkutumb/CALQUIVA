@@ -864,3 +864,10 @@ html[data-theme=light] .nav.nav-open{background:rgba(250,249,253,.99)}
  html[data-theme=light] .nav a{color:#393247;border-color:#e9e4ef}
  html[data-theme=light] .mobile-menu{background:#fff;border-color:#e1dbea;color:#4d3a70}
 }
+@media(max-width:620px){
+ .header-search{width:105px;height:35px;display:flex;justify-content:flex-start;gap:6px;padding:0 9px;border:1px solid rgba(220,215,240,.15);background:rgba(255,255,255,.055)}
+ .header-search svg{width:14px;height:14px;flex:0 0 auto}
+ .header-search input{display:block;width:100%;font-size:9px}
+ .header-search button{display:none}
+}
+@media(max-width:380px){.header-search{width:88px}.header-search input{font-size:8px}.brand{font-size:13px}}

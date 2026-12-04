@@ -1256,3 +1256,24 @@ html[data-theme=light] .content-copy a{color:#714bb3}
 .calculator-page-icon svg{filter:drop-shadow(0 7px 12px rgba(176,139,255,.18))}
 html[data-theme=light] .calculator-page-icon{background:linear-gradient(145deg,#fff,#f0eafa);border-color:#ded3eb;color:#7551b2}
 @media(max-width:620px){.calculator-intro{gap:13px}.calculator-page-icon{width:62px;height:62px;border-radius:14px}.calculator-page-icon svg{width:33px;height:33px}}
+
+.contact-page{min-height:calc(100vh - 76px);background:#050506;color:#f5f2f8}
+.contact-panel{max-width:1150px;margin:0 auto;padding:72px 30px;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.contact-panel h1{margin:16px 0 10px;font:700 clamp(54px,6vw,76px)/.95 'Cormorant Garamond',serif}
+.contact-panel>div>p{max-width:38ch;color:#b7b0bd;font-size:14px;line-height:1.7}
+.contact-direct{display:grid;gap:6px;margin-top:35px}.contact-direct span{font:600 9px 'DM Mono',monospace;letter-spacing:.14em;color:#a99bbd}.contact-direct a{color:#c4a6ff;font-size:14px}
+.contact-panel form{display:grid;gap:13px;padding:25px;border:1px solid #302c35;border-radius:18px;background:linear-gradient(145deg,#121114,#0a0a0c)}
+.contact-panel form label{display:grid;gap:7px;color:#e9e4ed;font-size:11px;font-weight:600}
+.contact-panel form input,.contact-panel form textarea{width:100%;padding:12px 13px;border:1px solid #38333e;border-radius:10px;background:#0a0a0c;color:#fff;font:400 12px 'DM Sans',sans-serif;resize:vertical}
+.contact-panel form input{height:44px}
+.contact-panel form input:focus,.contact-panel form textarea:focus{outline:0;border-color:#a98aff;box-shadow:0 0 0 3px rgba(169,138,255,.12)}
+.contact-panel form .button-primary{min-height:45px;justify-content:center;border-radius:999px;background:#f4f0f8;border-color:#f4f0f8;color:#151119;box-shadow:none}
+.contact-panel form small{color:#918a98;font-size:10px}
+html[data-theme=light] .contact-page{background:#f5f2f8;color:#241c30}
+html[data-theme=light] .contact-panel>div>p{color:#6b6278}
+html[data-theme=light] .contact-direct a{color:#704bb0}
+html[data-theme=light] .contact-panel form{background:#fff;border-color:#e1dbe8}
+html[data-theme=light] .contact-panel form label{color:#332841}
+html[data-theme=light] .contact-panel form input,html[data-theme=light] .contact-panel form textarea{background:#faf8fc;border-color:#ded7e6;color:#241c30}
+html[data-theme=light] .contact-panel form small{color:#81778c}
+@media(max-width:620px){.contact-panel{grid-template-columns:1fr;gap:22px;padding:38px 17px}.contact-panel h1{font-size:52px}.contact-panel>div>p{font-size:12px}.contact-panel form{padding:17px}}

@@ -35,18 +35,20 @@ function Seo({ title, description }: { title: string; description: string }) {
 }
 
 function Header() {
-  const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') === 'dark')
+  const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
   const [open,setOpen] = useState(false)
   useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
   return <header className="site-header">
-    <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol"><Calculator size={19}/></span><span>calquiva<span className="brand-period">.</span></span></Link>
+    <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
-      <Link to="/#calculators" onClick={()=>setOpen(false)}>Explore tools</Link>
-      <Link to="/#why-calquiva" onClick={()=>setOpen(false)}>Why CALQUIVA</Link>
+      <Link to="/#calculators" onClick={()=>setOpen(false)}>Calculators</Link>
       <Link to="/about" onClick={()=>setOpen(false)}>About</Link>
+      <Link to="/#why-calquiva" onClick={()=>setOpen(false)}>Features</Link>
+      <Link to="/#faq" onClick={()=>setOpen(false)}>FAQ</Link>
+      <button className="mobile-theme-toggle" onClick={()=>setDark(!dark)}>{dark?'Switch to light':'Switch to dark'} mode</button>
     </nav>
     <div className="header-actions">
-      <button className="icon-button" aria-label="Toggle colour theme" onClick={()=>setDark(!dark)}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
+      <a className="header-cta" href="/#calculators">Get Started <ArrowRight size={15}/></a>
       <button className="icon-button mobile-menu" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>
@@ -83,14 +85,22 @@ function Home() {
     <Seo title="CALQUIVA — Calculators that show the working" description="Free online calculators for loans, SIP, FD, PPF, GST, BMI, salary, education, everyday maths and more. See clear formulas and private browser-based results."/>
     <main>
       <section className="hero">
+        <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+        <span className="hero-planet planet-one"/><span className="hero-planet planet-two"/><span className="hero-planet planet-three"/>
         <div className="hero-copy-block">
-          
-          <h1>Numbers.<br/><em>Made clear.</em></h1>
-          <p>Useful calculators. Clear results. No guesswork.</p>
-          <div className="hero-actions"><a href="#calculators" className="button-primary">Find your calculator <ArrowRight size={17}/></a><span className="hero-assurance"><ShieldCheck size={15}/> Free to use · No account needed</span></div>
+          <span className="hero-pill">Smart Tools. Simple Answers.</span>
+          <h1>Calculate<br/>Smarter with<br/><em>CALQUIVA</em></h1>
+          <p>Premium calculators for everyday needs — fast, beautiful, and effortless.</p>
+          <div className="hero-actions"><a href="#calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></a></div>
         </div>
-        <div className="hero-demo"><QuickPercent/></div>
-        
+        <div className="hero-visual" aria-label="Featured CALQUIVA calculators">
+          <a className="showcase-card car-card" href="/calculator/loan-eligibility"><span className="showcase-image"/><span className="showcase-icon">⌕</span><span className="showcase-card-copy"><strong>Auto Loan<br/>Calculator</strong><small>Drive your future</small></span><span className="showcase-arrow">↗</span></a>
+          <a className="showcase-card home-card" href="/calculator/emi"><span className="showcase-image"/><span className="showcase-icon">⌂</span><span className="showcase-card-copy"><strong>Mortgage<br/>Calculator</strong><small>Plan your dream home</small></span><span className="showcase-arrow">→</span></a>
+          <a className="showcase-card savings-card" href="/calculator/sip"><span className="showcase-image"/><span className="showcase-icon">♧</span><span className="showcase-card-copy"><strong>Savings<br/>Calculator</strong><small>Grow your savings</small></span><span className="showcase-arrow">→</span></a>
+          <span className="showcase-glow"/>
+        </div>
+        <a className="scroll-cue" href="#calculators"><span>Scroll to explore</span><i>↓</i></a>
+        <div className="hero-trustbar"><span><b>ϟ</b> Instant Results</span><span><b>♢</b> 100% Free</span><span><b>☆</b> Trusted by Millions</span></div>
       </section>
 
       <section className="directory-section" id="calculators">

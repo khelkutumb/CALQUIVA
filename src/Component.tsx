@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent, MouseEvent } from 'react'
-import { ArrowLeft, ArrowRight, Calculator, CalendarDays, GraduationCap, Percent, Receipt, Ruler, TrendingUp, Wallet } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, CalendarDays, GraduationCap, Percent, Receipt, Ruler, Wallet } from 'lucide-react'
 
 export type GalleryItem = { text: string; href: string; category?: string; description?: string }
 type Props = { items: GalleryItem[]; className?: string }

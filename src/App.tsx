@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Receipt,
   Calculator, Check,
   Copy, Menu, RotateCcw, Search, ShieldCheck,
-  SlidersHorizontal, X, Sun, Moon, Home as HomeIcon, ChevronDown, HeartPulse, Percent, CalendarDays, Wallet, Ruler, BriefcaseBusiness, ArrowDownUp, Grid2X2, Sigma, Landmark, Activity, Zap, Shield, Star, Globe, Clock, PiggyBank, Car, House, Calculator as CalcIcon, SearchCheck, Layers, TrendingUp, Banknote, Menu as MenuIcon
+  SlidersHorizontal, X, Sun, Moon, ChevronDown, HeartPulse, Percent, CalendarDays, Wallet, Ruler, BriefcaseBusiness, ArrowDownUp, Grid2X2, Sigma, Landmark, Activity, Zap, Shield, Star, Globe, Clock, PiggyBank, House, Calculator as CalcIcon, Layers, TrendingUp, Banknote
 } from 'lucide-react'
-import { calculators, categories, calculate } from './lib/math'
-import { CircularGallery, FeaturedCarousel } from './Component'
+import { calculators, calculate } from './lib/math'
+import { FeaturedCarousel } from './Component'
 
 function Seo({ title, description }: { title: string; description: string }) {
   const location = useLocation()

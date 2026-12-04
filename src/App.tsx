@@ -174,6 +174,7 @@ function CalculatorPage(){
   useEffect(()=>{if(definition){const initial=Object.fromEntries(definition.fields.map(f=>[f.key,f.defaultValue]));setValues(initial);setResult(null);setError('');setCopied(false);setScenarioTouched(false)}},[slug])
   if(!definition)return <NotFound/>
   const profile=sliderProfiles[definition.slug]
+  const CalculatorIcon=cardIcon(definition.slug)
   const runWith=(next:Record<string,string>)=>{try{setResult(calculate(definition,numericValues(definition,next)));setError('')}catch(e){setResult(null);setError(e instanceof Error?e.message:'Please check your inputs.')}}
   const update=(key:string,value:string,live=false)=>{const next={...values,[key]:value};setValues(next);if(live){setScenarioTouched(true);runWith(next)}}
   const run=()=>runWith(values)
@@ -182,7 +183,7 @@ function CalculatorPage(){
   return <main className="calculator-page">
     <Seo title={definition.title+' — Free Online Calculator | CALQUIVA'} description={definition.description+' See the formula, understand the assumptions and calculate instantly with CALQUIVA.'}/>
     <div className="calculator-breadcrumb"><Link to="/#calculators"><ArrowLeft size={15}/> All calculators</Link><span>/</span><span>{definition.category}</span></div>
-    <div className="calculator-intro"><div className="calculator-intro-copy"><span className="tool-category-label">{definition.category}</span><h1>{definition.title}</h1><p>{definition.description}</p><div className="calculator-assurances"><span><Check size={14}/> Instant calculation</span><span><ShieldCheck size={14}/> Private by default</span></div></div></div>
+    <div className="calculator-intro"><div className="calculator-page-icon"><CalculatorIcon size={54}/></div><div className="calculator-intro-copy"><span className="tool-category-label">{definition.category}</span><h1>{definition.title}</h1><p>{definition.description}</p><div className="calculator-assurances"><span><Check size={14}/> Instant calculation</span><span><ShieldCheck size={14}/> Private by default</span></div></div></div>
 
     <div className="calculator-detail-layout">
     <div className="calculator-main-column">

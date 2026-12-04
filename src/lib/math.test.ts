@@ -125,3 +125,16 @@ describe('all 47 calculators: default inputs and boundary conditions',()=>{
     expect(()=>run('work-hours',{start:9,end:10,break:2})).toThrow()
   })
 })
+
+
+describe('input validation fixes',()=>{
+  it('requires the average count to be a positive whole number',()=>{
+    expect(()=>run('average',{sum:10,count:2.5})).toThrow(/whole number/i)
+    expect(run('average',{sum:10,count:2}).value).toBe(5)
+  })
+
+  it('rejects negative weighted-average weights',()=>{
+    expect(()=>run('weighted-average',{score1:80,weight1:-1,score2:90,weight2:2})).toThrow(/non-negative/i)
+    expect(run('weighted-average',{score1:80,weight1:1,score2:90,weight2:1}).value).toBe(85)
+  })
+})

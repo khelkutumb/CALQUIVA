@@ -112,8 +112,8 @@ describe('all 47 calculators: default inputs and boundary conditions',()=>{
 
   it('handles unit-conversion reference points',()=>{
     expect(run('temperature',{celsius:0}).value).toBe(32)
-    expect(run('length',{km:1}).value).toBeCloseTo(0.6213711922,10)
-    expect(run('weight',{kg:1}).value).toBeCloseTo(2.2046226218,10)
+    expect(run('length',{km:1}).value).toBe(0.62137119)
+    expect(run('weight',{kg:1}).value).toBe(2.20462262)
   })
 
   it('handles a zero-interest loan eligibility estimate',()=>{

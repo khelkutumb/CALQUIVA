@@ -17,6 +17,7 @@ export function CircularGallery({ items, className = '' }: Props) {
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     dragging.current = true
+    rail.current?.classList.add('is-dragging')
     moved.current = false
     startX.current = event.clientX
     startScroll.current = rail.current?.scrollLeft ?? 0
@@ -28,7 +29,7 @@ export function CircularGallery({ items, className = '' }: Props) {
     if (Math.abs(delta) > 5) moved.current = true
     if (moved.current) rail.current.scrollLeft = startScroll.current - delta
   }
-  const onPointerUp = () => { dragging.current = false }
+  const onPointerUp = () => { dragging.current = false; rail.current?.classList.remove('is-dragging') }
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
     if (moved.current) {
       event.preventDefault()
@@ -39,7 +40,7 @@ export function CircularGallery({ items, className = '' }: Props) {
 
   return <div className={'calculator-card-rail-wrap ' + className}>
     <div
-      className={dragging.current ? 'calculator-card-rail is-dragging' : 'calculator-card-rail'}
+      className="calculator-card-rail"
       ref={rail}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

@@ -59,3 +59,69 @@ describe('new high-demand calculators',()=>{
   it('calculates remaining SWP balance with zero return',()=>expect(run('swp',{principal:100000,withdrawal:1000,rate:0,months:12}).value).toBe(88000))
   it('calculates Mifflin St Jeor BMR',()=>expect(run('bmr',{weight:70,height:170,age:30,constant:5}).value).toBe(1617.5))
 })
+
+
+describe('all 47 calculators: default inputs and boundary conditions',()=>{
+  it('defines exactly 47 calculators with unique slugs',()=>{
+    expect(calculators).toHaveLength(47)
+    expect(new Set(calculators.map(c=>c.slug)).size).toBe(47)
+  })
+
+  it.each(calculators.map(c=>[c.slug,c] as const))('%s returns a finite result for its published defaults',(_slug,definition)=>{
+    const values=Object.fromEntries(definition.fields.map(field=>[
+      field.key,
+      field.type==='date'?Date.parse(field.defaultValue+'T00:00:00Z'):Number(field.defaultValue),
+    ]))
+    const result=calculate(definition,values)
+    expect(Number.isFinite(result.value)).toBe(true)
+    expect(result.label).toBeTruthy()
+  })
+
+  it('handles percentage zero and negative values without hiding the sign',()=>{
+    expect(run('percentage',{part:0,whole:10}).value).toBe(0)
+    expect(run('percentage',{part:-5,whole:10}).value).toBe(-50)
+    expect(run('percentage-change',{old:-100,new:-80}).value).toBe(20)
+  })
+
+  it('handles 0% and 100% discount boundaries',()=>{
+    expect(run('discount',{price:100,rate:0}).value).toBe(100)
+    expect(run('discount',{price:100,rate:100}).value).toBe(0)
+  })
+
+  it('handles zero-return investment cases',()=>{
+    expect(run('sip',{monthly:5000,rate:0,years:10}).value).toBe(600000)
+    expect(run('lump-sum',{principal:10000,rate:0,years:5}).value).toBe(10000)
+    expect(run('swp',{principal:1000,withdrawal:1000,rate:0,months:12}).value).toBe(0)
+  })
+
+  it('handles scientific identities and domain boundaries',()=>{
+    expect(run('square-root',{value:0}).value).toBe(0)
+    expect(run('factorial',{value:0}).value).toBe(1)
+    expect(run('logarithm',{value:1,base:10}).value).toBe(0)
+    expect(run('trigonometry',{angle:90}).value).toBeCloseTo(1,12)
+    expect(()=>run('factorial',{value:171})).toThrow()
+    expect(()=>run('power',{base:10,exponent:1000})).toThrow()
+  })
+
+  it('handles date-only calendar days independently of local daylight-saving offsets',()=>{
+    const jan1=Date.parse('2026-01-01T00:00:00Z')
+    const jan2=Date.parse('2026-01-02T00:00:00Z')
+    expect(run('date-difference',{startDate:jan1,endDate:jan2}).value).toBe(1)
+    expect(run('date-difference',{startDate:jan2,endDate:jan1}).value).toBe(1)
+  })
+
+  it('handles unit-conversion reference points',()=>{
+    expect(run('temperature',{celsius:0}).value).toBe(32)
+    expect(run('length',{km:1}).value).toBeCloseTo(0.6213711922,10)
+    expect(run('weight',{kg:1}).value).toBeCloseTo(2.2046226218,10)
+  })
+
+  it('handles a zero-interest loan eligibility estimate',()=>{
+    expect(run('loan-eligibility',{income:50000,existing:5000,foir:50,rate:0,months:120}).value).toBe(2400000)
+  })
+
+  it('rejects invalid non-finite values and invalid shift breaks',()=>{
+    expect(()=>run('percentage',{part:Number.NaN,whole:10})).toThrow()
+    expect(()=>run('work-hours',{start:9,end:10,break:2})).toThrow()
+  })
+})

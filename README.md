@@ -1,4 +1,4 @@
-# CALQUIVA
+# CALCUREKHA
 
 A fast, accurate, accessible calculator platform built with React, TypeScript, Vite and custom CSS.
 
@@ -6,8 +6,8 @@ A fast, accurate, accessible calculator platform built with React, TypeScript, V
 - Calculations run locally in the browser; no account is required to use calculators.
 - India-first presentation with INR examples and an India-relevant GST calculator. Currency selection and broader international tax support are not implemented yet.
 - Each calculator has a dedicated route with a formula explanation, validation, examples in the interface and common FAQs.
-- Supabase is optional and reserved for account features. CALQUIVA database objects live in the dedicated `calquiva` schema in the shared Supabase project. The initial tables are `calquiva.calquiva_users` and `calquiva.calquiva_profiles`, each protected by row-level security and user-ownership policies. Do not create CALQUIVA tables in `public` or modify other products' tables.
-- Cloudflare Pages hosts the application. Cloudflare R2 is reserved for CALQUIVA assets.
+- Supabase is optional and reserved for account features. CALCUREKHA database objects live in the dedicated `calquiva` schema in the shared Supabase project. The initial tables are `calquiva.calquiva_users` and `calquiva.calquiva_profiles`, each protected by row-level security and user-ownership policies. Do not create CALCUREKHA tables in `public` or modify other products' tables.
+- Cloudflare Pages hosts the application. Cloudflare R2 is reserved for CALCUREKHA assets.
 
 ## Development
 ```sh

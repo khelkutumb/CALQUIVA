@@ -10,6 +10,40 @@ import {
 import { calculators, calculate } from './lib/math'
 import { FeaturedCarousel } from './Component'
 
+function NativeAd() {
+  useEffect(() => {
+    const script = document.createElement('script')
+    script.async = true
+    script.setAttribute('fetchpriority', 'high')
+    script.setAttribute('data-cfasync', 'false')
+    script.src = 'https://bauval.org/21/2855f4e3b1f5e0520426ab8a8aa5e4e7'
+    const host = document.getElementById('container-2855f4e3b1f5e0520426ab8a8aa5e4e7')
+    if (host && !host.dataset.loaded) {
+      host.dataset.loaded = 'true'
+      host.appendChild(script)
+    }
+  }, [])
+  return <aside className="ad-slot ad-native" aria-label="Advertisement">
+    <span className="ad-disclosure">Advertisement</span>
+    <div id="container-2855f4e3b1f5e0520426ab8a8aa5e4e7" />
+  </aside>
+}
+
+function LeaderboardAd() {
+  useEffect(() => {
+    const w = window as typeof window & { atOptions?: Record<string, unknown> }
+    w.atOptions = { key: 'f7eb31cab8b8104b07196ebfbef32e31', format: 'iframe', height: 90, width: 728, params: {} }
+    const script = document.createElement('script')
+    script.setAttribute('data-cfasync', 'false')
+    script.src = 'https://bauval.org/22/f7eb31cab8b8104b07196ebfbef32e31'
+    document.getElementById('calcurekha-leaderboard-ad')?.appendChild(script)
+  }, [])
+  return <aside className="ad-slot ad-leaderboard" aria-label="Advertisement">
+    <span className="ad-disclosure">Advertisement</span>
+    <div id="calcurekha-leaderboard-ad" />
+  </aside>
+}
+
 function Seo({ title, description }: { title: string; description: string }) {
   const location = useLocation()
   useEffect(() => {
@@ -103,7 +137,7 @@ function Home() {
     <FeaturedCarousel/>
     <div className="hero-bottom-curve"/>
    </section>
-   <section className="popular-section">
+   <LeaderboardAd/>\n   <section className="popular-section">
     <div className="popular-heading"><div><span className="section-kicker">QUICK ACCESS</span><h2>Popular Calculators</h2><p>Quick access to our most used calculators</p></div><Link to="/calculators" className="button-outline">View All Calculators <ArrowRight size={15}/></Link></div>
     <div className="popular-grid">{popular.map(c=>{const Icon=cardIcon(c.slug);return <Link to={'/calculator/'+c.slug} className={'popular-card tone-'+(popular.indexOf(c)%6)} key={c.slug}><Icon size={32}/><span><strong>{c.title}</strong><small>{c.description}</small></span><i><ArrowRight size={17}/></i></Link>})}</div>
    </section>
@@ -140,7 +174,7 @@ function DirectoryPage(){
   <Seo title="All Calculators | Calcurekha" description="Browse and search all Calcurekha calculators by category."/>
   <section className="directory-hero"><div><span className="hero-pill">Explore our calculators</span><h1>All Calculators</h1><p>Find the right calculator for your needs — fast, free and easy to use.</p></div><div className="directory-hero-art"><CalcIcon size={100}/><span>0</span></div></section>
   <div className="directory-toolbar"><label className="directory-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for calculators..." aria-label="Search all calculators"/>{query&&<button onClick={()=>setQuery('')}><X size={16}/></button>}</label><div className="directory-pills">{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={15}/>{g.name.replace(' Calculators','')}</button>})}</div></div>
-  <div className="directory-layout"><aside className="category-sidebar"><h3><Layers size={18}/> Categories</h3>{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={17}/><span>{g.name}</span><small>{calculators.filter(g.match).length}</small></button>})}<div className="sidebar-help"><Zap/><b>Need something specific?</b><p>Use search or explore the categories above.</p></div></aside>
+  <NativeAd/>\n  <div className="directory-layout"><aside className="category-sidebar"><h3><Layers size={18}/> Categories</h3>{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={17}/><span>{g.name}</span><small>{calculators.filter(g.match).length}</small></button>})}<div className="sidebar-help"><Zap/><b>Need something specific?</b><p>Use search or explore the categories above.</p></div></aside>
    <section className="directory-results"><div className="results-meta"><span>Showing {sorted.length?((page-1)*pageSize+1):0}–{Math.min(page*pageSize,sorted.length)} of {sorted.length} calculators</span><label>Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option>Popular</option><option>A–Z</option><option>Z–A</option></select></label></div>
     <div className="directory-cards">{shown.map((c,i)=>{const Icon=cardIcon(c.slug);return <Link to={'/calculator/'+c.slug} className={'directory-card tone-'+(i%6)} key={c.slug}><Icon size={34}/><span><strong>{c.title}</strong><small>{c.description}</small></span><i><ArrowRight size={18}/></i></Link>})}</div>
     {shown.length===0&&<div className="empty-state">No calculators found. Try a different search.</div>}
@@ -220,7 +254,7 @@ function CalculatorPage(){
       </section>
     </div>
 
-    <section className="calculator-about"><h2>About {definition.title}</h2><p>{definition.description} Use the fields above to enter your values and calculate a result. The formula below shows the method used by this tool.</p><div className="calculator-about-points"><span><Check/> Quick and easy</span><span><Check/> Clear result</span><span><Check/> Private by default</span></div></section>
+    <NativeAd/>\n    <section className="calculator-about"><h2>About {definition.title}</h2><p>{definition.description} Use the fields above to enter your values and calculate a result. The formula below shows the method used by this tool.</p><div className="calculator-about-points"><span><Check/> Quick and easy</span><span><Check/> Clear result</span><span><Check/> Private by default</span></div></section>
     </div>
     <aside className="calculator-reference-column">
       <section className="reference-card formula-reference"><h2><BookOpen/> Formula</h2><p>{definition.formula}</p></section>

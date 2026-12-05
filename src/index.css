@@ -287,7 +287,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* CALQUIVA — premium violet night visual system */
+/* CALCUREKHA — premium violet night visual system */
 :root{
   font-family:'Plus Jakarta Sans',sans-serif;
   color:#f5f2ff;background:#050508;
@@ -647,7 +647,7 @@ html[data-theme=light] .site-footer .brand{color:#241d31}
 }
 
 
-/* CALQUIVA dual-carousel interface: reference-led layout */
+/* CALCUREKHA dual-carousel interface: reference-led layout */
 .site-header{height:76px;padding:0 max(calc((100vw - 1380px)/2),4.5vw);gap:18px}
 .brand{flex:0 0 auto;gap:10px;font-size:19px;letter-spacing:.17em}
 .brand-symbol{width:39px;height:39px;border-radius:13px;font-size:22px;font-weight:800}
@@ -873,7 +873,7 @@ html[data-theme=light] .nav.nav-open{background:rgba(250,249,253,.99)}
 @media(max-width:380px){.header-search{width:88px}.header-search input{font-size:8px}.brand{font-size:13px}}
 
 
-/* CALQUIVA reference-led black visual system */
+/* CALCUREKHA reference-led black visual system */
 :root{
  --page:#050506;--paper:#0b0b0d;--paper-soft:#121215;--ink:#f6f5f8;--muted:#b7b5bd;--quiet:#85828c;
  --line:#252429;--line-strong:#3a3840;--accent:#a98aff;--accent-strong:#c2a9ff;--accent-soft:#21182f;
@@ -1281,7 +1281,7 @@ html[data-theme=light] .contact-panel form small{color:#81778c}
 .featured-stage{transition:transform .22s ease-out}.featured-carousel.is-dragging .featured-stage{transition:none}
 
 
-/* CALQUIVA MONOCHROME DESIGN SYSTEM — all surfaces and components */
+/* CALCUREKHA MONOCHROME DESIGN SYSTEM — all surfaces and components */
 :root{
   color:#111111;background:#ffffff;
   --page:#ffffff;--paper:#ffffff;--paper-soft:#f3f3f3;--ink:#111111;

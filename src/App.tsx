@@ -61,7 +61,7 @@ function Header() {
   const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calquiva-search',{detail:value}))}
   const navClass=(path:string)=>location.pathname===path?'active':''
   return <header className="site-header">
-    <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol">C</span><span>CALQUIVA</span></Link>
+    <Link to="/" className="brand" aria-label="CALQUIVA home"><span className="brand-symbol"><Calculator size={20} strokeWidth={2.4} aria-hidden="true" /></span><span>CALQUIVA</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
       <Link to="/calculators" className={navClass('/calculators')} onClick={()=>setOpen(false)}>Calculators</Link>
       <Link to="/about" className={navClass('/about')} onClick={()=>setOpen(false)}>About</Link>

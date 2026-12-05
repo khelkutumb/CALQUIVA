@@ -24,9 +24,9 @@ const staticPages = {
 function setTag(html, regex, replacement) {
   return regex.test(html) ? html.replace(regex, replacement) : html.replace("</head>", replacement + "\n</head>");
 }
-function routePath(path) { return path === "/" ? "/" : path.replace(/\\/+$/u, ""); }
+function routePath(path) { return path === "/" ? "/" : path.replace(/\/+$/u, ""); }
 function canonicalPath(path) { const clean = routePath(path); return clean === "/" ? "/" : clean + "/"; }
-const paths = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map((match) => routePath(new URL(match[1]).pathname));
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => routePath(new URL(match[1]).pathname));
 if (!paths.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
 for (const path of paths) {
   let page = staticPages[path];

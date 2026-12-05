@@ -20,7 +20,7 @@ function NativeAd() {
     const host = document.getElementById('container-2855f4e3b1f5e0520426ab8a8aa5e4e7')
     if (host && !host.dataset.loaded) {
       host.dataset.loaded = 'true'
-      host.appendChild(script)
+      host.parentElement?.insertBefore(script, host)
     }
   }, [])
   return <aside className="ad-slot ad-native" aria-label="Advertisement">
@@ -36,7 +36,7 @@ function LeaderboardAd() {
     const script = document.createElement('script')
     script.setAttribute('data-cfasync', 'false')
     script.src = 'https://bauval.org/22/f7eb31cab8b8104b07196ebfbef32e31'
-    document.getElementById('calcurekha-leaderboard-ad')?.appendChild(script)
+    const host = document.getElementById('calcurekha-leaderboard-ad')\n    if (host && !host.dataset.loaded) { host.dataset.loaded = 'true'; host.parentElement?.insertBefore(script, host) }
   }, [])
   return <aside className="ad-slot ad-leaderboard" aria-label="Advertisement">
     <span className="ad-disclosure">Advertisement</span>

@@ -53,7 +53,7 @@ function Seo({ title, description }: { title: string; description: string }) {
 }
 
 function Header() {
-  const [dark,setDark] = useState(() => (localStorage.getItem('calcurekha-theme') ?? localStorage.getItem('calquiva-theme')) !== 'light')
+  const [dark,setDark] = useState(() => (localStorage.getItem('calcurekha-theme') ?? localStorage.getItem('calcurekha-theme')) !== 'light')
   const [open,setOpen] = useState(false)
   const [search,setSearch] = useState('')
   const location=useLocation()

@@ -36,6 +36,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     setProperty('og:title',title)
     setProperty('og:description',description)
     setProperty('og:url',canonicalUrl)
+    setProperty('og:image','https://calcurekha.pages.dev/favicon-96.png')
     setMeta('twitter:card','summary')
     setMeta('twitter:title',title)
     setMeta('twitter:description',description)

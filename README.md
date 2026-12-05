@@ -8,7 +8,7 @@ A fast, accurate, accessible calculator platform built with React, TypeScript, V
 - Each calculator has a dedicated route with a formula explanation, validation, examples in the interface and common FAQs.
 - Supabase is optional and reserved for account features. Calcurekha database objects live in the dedicated `calcurekha` schema in the shared Supabase project. The initial tables are `calcurekha.calcurekha_users` and `calcurekha.calcurekha_profiles`, each protected by row-level security and user-ownership policies. Do not create Calcurekha tables in `public` or modify other products' tables.
 - Cloudflare Pages hosts the application at https://calcurekha.pages.dev. Cloudflare R2 is reserved for Calcurekha assets.
-- The legacy `calquiva` schema remains as a restricted compatibility layer of views; new code should use the `calcurekha` schema.
+- The active database namespace is `calcurekha`; old compatibility views are being retired after confirming no current client depends on them.
 
 ## Development
 ```sh

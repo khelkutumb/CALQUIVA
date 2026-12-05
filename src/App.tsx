@@ -21,7 +21,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     }
     setMeta('description', description)
     setMeta('robots', 'index,follow,max-image-preview:large')
-    const baseUrl = 'https://calquiva.pages.dev'
+    const baseUrl = 'https://calcurekha.pages.dev'
     const canonicalUrl = baseUrl + location.pathname
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel','canonical'); document.head.appendChild(canonical) }
@@ -32,36 +32,36 @@ function Seo({ title, description }: { title: string; description: string }) {
       el.setAttribute('content',content)
     }
     setProperty('og:type','website')
-    setProperty('og:site_name','CALCUREKHA')
+    setProperty('og:site_name','Calcurekha')
     setProperty('og:title',title)
     setProperty('og:description',description)
     setProperty('og:url',canonicalUrl)
     setMeta('twitter:card','summary')
     setMeta('twitter:title',title)
     setMeta('twitter:description',description)
-    const schemaId = 'calquiva-page-schema'
+    const schemaId = 'calcurekha-page-schema'
     document.getElementById(schemaId)?.remove()
     const schema = document.createElement('script')
     schema.id = schemaId
     schema.type = 'application/ld+json'
     schema.textContent = JSON.stringify(location.pathname.startsWith('/calculator/')
-      ? { '@context':'https://schema.org', '@type':'SoftwareApplication', name:title.split(' — ')[0], applicationCategory:'UtilitiesApplication', operatingSystem:'Any', description, offers:{ '@type':'Offer', price:'0', priceCurrency:'INR' }, url:canonicalUrl, publisher:{ '@type':'Organization', name:'CALCUREKHA', email:'khelkutumb@gmail.com' } }
-      : { '@context':'https://schema.org', '@type':'WebPage', name:title, description, url:canonicalUrl, isPartOf:{ '@type':'WebSite', name:'CALCUREKHA', url:baseUrl } })
+      ? { '@context':'https://schema.org', '@type':'SoftwareApplication', name:title.split(' — ')[0], applicationCategory:'UtilitiesApplication', operatingSystem:'Any', description, offers:{ '@type':'Offer', price:'0', priceCurrency:'INR' }, url:canonicalUrl, publisher:{ '@type':'Organization', name:'Calcurekha', email:'khelkutumb@gmail.com' } }
+      : { '@context':'https://schema.org', '@type':'WebPage', name:title, description, url:canonicalUrl, isPartOf:{ '@type':'WebSite', name:'Calcurekha', url:baseUrl } })
     document.head.appendChild(schema)
   }, [title, description, location.pathname])
   return null
 }
 
 function Header() {
-  const [dark,setDark] = useState(() => localStorage.getItem('calquiva-theme') !== 'light')
+  const [dark,setDark] = useState(() => (localStorage.getItem('calcurekha-theme') ?? localStorage.getItem('calquiva-theme')) !== 'light')
   const [open,setOpen] = useState(false)
   const [search,setSearch] = useState('')
   const location=useLocation()
-  useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calquiva-theme',dark?'dark':'light') },[dark])
-  const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calquiva-search',{detail:value}))}
+  useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calcurekha-theme',dark?'dark':'light') },[dark])
+  const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calcurekha-search',{detail:value}))}
   const navClass=(path:string)=>location.pathname===path?'active':''
   return <header className="site-header">
-    <Link to="/" className="brand" aria-label="CALCUREKHA home"><span className="brand-symbol"><Calculator size={20} strokeWidth={2.4} aria-hidden="true" /></span><span>CALCUREKHA</span></Link>
+    <Link to="/" className="brand" aria-label="Calcurekha home"><span className="brand-symbol"><Calculator size={20} strokeWidth={2.4} aria-hidden="true" /></span><span>Calcurekha</span></Link>
     <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">
       <Link to="/calculators" className={navClass('/calculators')} onClick={()=>setOpen(false)}>Calculators</Link>
       <Link to="/about" className={navClass('/about')} onClick={()=>setOpen(false)}>About</Link>
@@ -76,9 +76,9 @@ function Header() {
   </header>
 }
 function Footer(){return <footer className="site-footer">
-  <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol">C</span><span>CALCUREKHA</span></Link></div>
-  <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link><a href="mailto:khelkutumb@gmail.com?subject=CALCUREKHA%20support">Email support</a></div>
-  <span className="footer-copy">© {new Date().getFullYear()} CALCUREKHA</span>
+  <div className="footer-main"><Link to="/" className="brand"><span className="brand-symbol">C</span><span>Calcurekha</span></Link></div>
+  <div className="footer-links"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/disclaimer">Disclaimer</Link><a href="mailto:khelkutumb@gmail.com?subject=Calcurekha%20support">Email support</a></div>
+  <span className="footer-copy">© {new Date().getFullYear()} Calcurekha</span>
 </footer>}
 
 const popularSlugs=['age','bmi','emi','percentage','gst','loan-eligibility','sip','discount']
@@ -89,13 +89,13 @@ const cardIcon=(slug:string)=>{
 function Home() {
  const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter(Boolean) as typeof calculators
  return <>
-  <Seo title="CALCUREKHA — Calculate Smarter" description="Free calculators for finance, maths, education, business and everyday decisions. Fast, clear and easy to use."/>
+  <Seo title="Calcurekha — Calculate Smarter" description="Free calculators for finance, maths, education, business and everyday decisions. Fast, clear and easy to use."/>
   <main className="home-page">
    <section className="hero">
     <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
     <div className="hero-copy-block">
      <span className="hero-pill">✦ &nbsp; Fast · Accurate · Free</span>
-     <h1>Calculate<br/>Smarter with<br/><em>CALCUREKHA</em></h1>
+     <h1>Calculate<br/>Smarter with<br/><em>Calcurekha</em></h1>
      <p>Premium calculators for everyday needs — students, professionals and everyone.</p>
      <div className="hero-actions"><Link to="/calculators" className="button-primary">Explore Calculators <ArrowRight size={17}/></Link><Link to="/about" className="button-outline">Learn More <ArrowUpRight size={16}/></Link></div>
     </div>
@@ -136,7 +136,7 @@ function DirectoryPage(){
  const shown=sorted.slice((page-1)*pageSize,page*pageSize)
  useEffect(()=>setPage(1),[query,group,sort])
  return <main className="directory-page">
-  <Seo title="All Calculators | CALCUREKHA" description="Browse and search all CALCUREKHA calculators by category."/>
+  <Seo title="All Calculators | Calcurekha" description="Browse and search all Calcurekha calculators by category."/>
   <section className="directory-hero"><div><span className="hero-pill">Explore our calculators</span><h1>All Calculators</h1><p>Find the right calculator for your needs — fast, free and easy to use.</p></div><div className="directory-hero-art"><CalcIcon size={100}/><span>0</span></div></section>
   <div className="directory-toolbar"><label className="directory-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for calculators..." aria-label="Search all calculators"/>{query&&<button onClick={()=>setQuery('')}><X size={16}/></button>}</label><div className="directory-pills">{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={15}/>{g.name.replace(' Calculators','')}</button>})}</div></div>
   <div className="directory-layout"><aside className="category-sidebar"><h3><Layers size={18}/> Categories</h3>{directoryGroups.map(g=>{const Icon=g.icon;return <button key={g.name} className={group===g.name?'active':''} onClick={()=>setGroup(g.name)}><Icon size={17}/><span>{g.name}</span><small>{calculators.filter(g.match).length}</small></button>})}<div className="sidebar-help"><Zap/><b>Need something specific?</b><p>Use search or explore the categories above.</p></div></aside>
@@ -195,7 +195,7 @@ function CalculatorPage(){
   const reset=()=>{const initial=Object.fromEntries(definition.fields.map(f=>[f.key,f.defaultValue]));setValues(initial);setResult(null);setError('');setScenarioTouched(false)}
   const copyResult=async()=>{if(!result)return;try{await navigator.clipboard.writeText(definition.title+': '+displayResult(definition.slug,result));setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{setError('Copy is unavailable in this browser. You can select the result text instead.')}}
   return <main className="calculator-page">
-    <Seo title={definition.title+' — Free Online Calculator | CALCUREKHA'} description={definition.description+' See the formula, understand the assumptions and calculate instantly with CALCUREKHA.'}/>
+    <Seo title={definition.title+' — Free Online Calculator | Calcurekha'} description={definition.description+' See the formula, understand the assumptions and calculate instantly with Calcurekha.'}/>
     <div className="calculator-breadcrumb"><Link to="/#calculators"><ArrowLeft size={15}/> All calculators</Link><span>/</span><span>{definition.category}</span></div>
     <div className="calculator-intro"><div className="calculator-page-icon"><CalculatorIcon size={54}/></div><div className="calculator-intro-copy"><span className="tool-category-label">{definition.category}</span><h1>{definition.title}</h1><p>{definition.description}</p><div className="calculator-assurances"><span><Check size={14}/> Instant calculation</span><span><ShieldCheck size={14}/> Private by default</span></div></div></div>
 
@@ -234,21 +234,21 @@ function CalculatorPage(){
 }
 
 function ContentPage({title,children}:{title:string;children:ReactNode}){
- return <main className="content-page"><Seo title={title+' | CALCUREKHA'} description={title+' information for CALCUREKHA users.'}/><Link to="/" className="back-link"><ArrowLeft size={15}/> Home</Link><div className="content-page-heading"><h1>{title}</h1></div><div className="content-copy">{children}</div><Footer/></main>
+ return <main className="content-page"><Seo title={title+' | Calcurekha'} description={title+' information for Calcurekha users.'}/><Link to="/" className="back-link"><ArrowLeft size={15}/> Home</Link><div className="content-page-heading"><h1>{title}</h1></div><div className="content-copy">{children}</div><Footer/></main>
 }
 function ContactPage(){
  const [name,setName]=useState('')
  const [email,setEmail]=useState('')
  const [message,setMessage]=useState('')
- const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('CALCUREKHA website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:khelkutumb@gmail.com?subject='+subject+'&body='+body}
- return <main className="contact-page"><Seo title="Contact CALCUREKHA" description="Contact CALCUREKHA with feedback, corrections or support requests."/><section className="contact-panel"><div><span className="hero-pill">We’re here to help</span><h1>Contact Us</h1><p>Have a question or spotted something that needs fixing? Send us a message.</p><div className="contact-direct"><span>EMAIL</span><a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a></div></div><form onSubmit={submit}><label>Your Name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label>Your Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Your Message<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help?"/></label><button className="button-primary" type="submit">Send Message <ArrowRight size={16}/></button><small>This opens your email app to send the message.</small></form></section><Footer/></main>
+ const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const subject=encodeURIComponent('Calcurekha website enquiry');const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);window.location.href='mailto:khelkutumb@gmail.com?subject='+subject+'&body='+body}
+ return <main className="contact-page"><Seo title="Contact Calcurekha" description="Contact Calcurekha with feedback, corrections or support requests."/><section className="contact-panel"><div><span className="hero-pill">We’re here to help</span><h1>Contact Us</h1><p>Have a question or spotted something that needs fixing? Send us a message.</p><div className="contact-direct"><span>EMAIL</span><a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a></div></div><form onSubmit={submit}><label>Your Name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label>Your Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Your Message<textarea required rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help?"/></label><button className="button-primary" type="submit">Send Message <ArrowRight size={16}/></button><small>This opens your email app to send the message.</small></form></section><Footer/></main>
 }
 function AboutPage(){
- return <main className="about-page"><Seo title="About CALCUREKHA" description="Learn about CALCUREKHA's free, privacy-conscious calculator platform."/>
-  <section className="about-hero"><div className="about-copy"><span className="hero-pill">About CALCUREKHA</span><h1>Numbers made<br/><em>understandable.</em></h1><p>CALCUREKHA is a modern calculator platform built to make everyday calculations simpler, clearer and more accessible.</p><Link to="/calculators" className="button-primary">Explore Calculators <ArrowRight size={16}/></Link></div><div className="about-art"><div className="about-art-orbit"/><CalcIcon size={150}/><span>0</span></div><div className="about-benefits">{[{icon:Zap,title:'Instant Results',body:'Get clear answers in seconds.'},{icon:ShieldCheck,title:'100% Free',body:'No hidden charges or paywalls.'},{icon:Shield,title:'Your Privacy',body:'Calculations run in your browser.'},{icon:Globe,title:'Worldwide Access',body:'Use CALCUREKHA wherever you are.'}].map((item,i)=>{const Icon=item.icon;return <div className={'about-benefit tone-'+i} key={item.title}><Icon/><b>{item.title}</b><p>{item.body}</p></div>})}</div></section>
-  <section className="about-lower"><div className="about-faq"><h2><BookOpen/> Frequently Asked Questions</h2>{[['Is CALCUREKHA free to use?','Yes. The calculator tools are free to use.'],['Do I need an account?','No account is required to use the calculators.'],['Are calculations private?','Calculator inputs are processed in your browser and are not sent to a CALCUREKHA account database.'],['Can I use CALCUREKHA on mobile?','Yes. The site is designed to work across desktop, tablet and mobile screens.']].map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</div><div className="about-contact"><h2>Contact Us</h2><p>Have a question, correction or suggestion? We’d like to hear from you.</p><Link to="/contact" className="button-primary">Get in touch <ArrowRight size={16}/></Link></div><div className="about-quick"><h2>Quick Links</h2><Link to="/privacy">Privacy Policy <ArrowRight size={15}/></Link><Link to="/terms">Terms & Conditions <ArrowRight size={15}/></Link><Link to="/disclaimer">Disclaimer <ArrowRight size={15}/></Link><Link to="/contact">Report a Problem <ArrowRight size={15}/></Link></div></section><Footer/>
+ return <main className="about-page"><Seo title="About Calcurekha" description="Learn about Calcurekha's free, privacy-conscious calculator platform."/>
+  <section className="about-hero"><div className="about-copy"><span className="hero-pill">About Calcurekha</span><h1>Numbers made<br/><em>understandable.</em></h1><p>Calcurekha is a modern calculator platform built to make everyday calculations simpler, clearer and more accessible.</p><Link to="/calculators" className="button-primary">Explore Calculators <ArrowRight size={16}/></Link></div><div className="about-art"><div className="about-art-orbit"/><CalcIcon size={150}/><span>0</span></div><div className="about-benefits">{[{icon:Zap,title:'Instant Results',body:'Get clear answers in seconds.'},{icon:ShieldCheck,title:'100% Free',body:'No hidden charges or paywalls.'},{icon:Shield,title:'Your Privacy',body:'Calculations run in your browser.'},{icon:Globe,title:'Worldwide Access',body:'Use Calcurekha wherever you are.'}].map((item,i)=>{const Icon=item.icon;return <div className={'about-benefit tone-'+i} key={item.title}><Icon/><b>{item.title}</b><p>{item.body}</p></div>})}</div></section>
+  <section className="about-lower"><div className="about-faq"><h2><BookOpen/> Frequently Asked Questions</h2>{[['Is Calcurekha free to use?','Yes. The calculator tools are free to use.'],['Do I need an account?','No account is required to use the calculators.'],['Are calculations private?','Calculator inputs are processed in your browser and are not sent to a Calcurekha account database.'],['Can I use Calcurekha on mobile?','Yes. The site is designed to work across desktop, tablet and mobile screens.']].map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</div><div className="about-contact"><h2>Contact Us</h2><p>Have a question, correction or suggestion? We’d like to hear from you.</p><Link to="/contact" className="button-primary">Get in touch <ArrowRight size={16}/></Link></div><div className="about-quick"><h2>Quick Links</h2><Link to="/privacy">Privacy Policy <ArrowRight size={15}/></Link><Link to="/terms">Terms & Conditions <ArrowRight size={15}/></Link><Link to="/disclaimer">Disclaimer <ArrowRight size={15}/></Link><Link to="/contact">Report a Problem <ArrowRight size={15}/></Link></div></section><Footer/>
  </main>
 }
 function NotFound(){return <ContentPage title="Page not found"><p>That page isn’t here. Browse the calculator directory to find the tool you need.</p><Link to="/" className="button-primary">Browse calculators <ArrowRight size={16}/></Link></ContentPage>}
-function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculators" element={<DirectoryPage/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>CALCUREKHA calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use CALCUREKHA for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>CALCUREKHA provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
+function Pages(){return <Routes><Route path="/" element={<Home/>}/><Route path="/calculators" element={<DirectoryPage/>}/><Route path="/calculator/:slug" element={<CalculatorPage/>}/><Route path="/about" element={<AboutPage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/privacy" element={<ContentPage title="Privacy policy"><p>Calcurekha calculator inputs are processed locally in your browser. The calculator tools do not require an account and do not send calculation inputs to our database.</p><p>If account features, analytics or advertising are introduced, this policy will need to identify the data collected, purposes, providers, retention and available user choices before those features go live.</p><p>Contact: <a href="mailto:khelkutumb@gmail.com">khelkutumb@gmail.com</a>.</p></ContentPage>}/><Route path="/terms" element={<ContentPage title="Terms of use"><p>You may use Calcurekha for lawful personal and business purposes. You are responsible for checking input values, units, assumptions and outputs before relying on a result.</p><p>We may update, improve or discontinue tools. The service is provided for general informational use and does not guarantee uninterrupted availability or suitability for a particular purpose.</p></ContentPage>}/><Route path="/disclaimer" element={<ContentPage title="Disclaimer"><p>Calcurekha provides general-purpose calculations and educational information. Outputs may depend on simplified assumptions and may not reflect every tax rule, lender method, institutional grading policy, fee or local regulation.</p><p>Financial outputs are estimates, not financial, tax, legal or investment advice. Confirm important decisions with the relevant institution or a qualified professional.</p></ContentPage>}/><Route path="*" element={<NotFound/>}/></Routes>}
 export default function App(){return <><Header/><Pages/></>}

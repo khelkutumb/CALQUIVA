@@ -1388,7 +1388,6 @@ svg{color:inherit}
 .footer-sponsored-link{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1024px){.ad-banner-160x600{display:none}}
 @media(max-width:767px){
-  .ad-banner-leaderboard{display:none}
   .ad-banner-468x60,.ad-banner-300x250{max-width:100%;padding-inline:8px}
   .ad-banner-160x300{margin:18px auto}
   .ad-banner-320x50{margin:16px auto}

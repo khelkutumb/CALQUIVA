@@ -1,0 +1,24 @@
+{
+  "name": "Calcrekha",
+  "short_name": "Calcrekha",
+  "description": "Free online calculators for everyday, finance, maths and education.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#171923",
+  "theme_color": "#171923",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

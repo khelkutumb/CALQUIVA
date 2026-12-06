@@ -56,7 +56,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     }
     setMeta('description', description)
     setMeta('robots', 'index,follow,max-image-preview:large')
-    const baseUrl = 'https://calcurekha.pages.dev'
+    const baseUrl = 'https://calcrekha.pages.dev'
     const canonicalUrl = baseUrl + location.pathname
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel','canonical'); document.head.appendChild(canonical) }
@@ -71,7 +71,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     setProperty('og:title',title)
     setProperty('og:description',description)
     setProperty('og:url',canonicalUrl)
-    setProperty('og:image','https://calcurekha.pages.dev/favicon-96.png')
+    setProperty('og:image','https://calcrekha.pages.dev/favicon-96.png')
     setMeta('twitter:card','summary')
     setMeta('twitter:title',title)
     setMeta('twitter:description',description)

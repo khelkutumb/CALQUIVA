@@ -73,7 +73,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     setMeta('description', description)
     setMeta('robots', 'index,follow,max-image-preview:large')
     const baseUrl = 'https://calcrekha.pages.dev'
-    const canonicalPath = location.pathname === '/' ? '/' : location.pathname.replace(/\\/+$/u, '') + '/'
+    const canonicalPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/u, '') + '/'
     const canonicalUrl = baseUrl + canonicalPath
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel','canonical'); document.head.appendChild(canonical) }

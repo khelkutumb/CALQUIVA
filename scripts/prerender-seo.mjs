@@ -38,7 +38,7 @@ for (const path of paths) {
     const descriptionBase = calculator.description + " Use the free calculator and review its formula.";
     const description = descriptionBase.length <= 155
       ? descriptionBase
-      : descriptionBase.slice(0, 152).replace(/\\s+\\S*$/u, "") + "…";
+      : descriptionBase.slice(0, 152).replace(/\s+\S*$/u, "") + "…";
     page = {
       title,
       description,

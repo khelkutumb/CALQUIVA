@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-const origin = "https://calcurekha.pages.dev";
+const origin = "https://calcrekha.pages.dev";
 const base = await readFile("dist/index.html", "utf8");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const mathSource = await readFile("src/lib/math.ts", "utf8");

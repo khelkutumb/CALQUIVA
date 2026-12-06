@@ -73,7 +73,8 @@ function Seo({ title, description }: { title: string; description: string }) {
     setMeta('description', description)
     setMeta('robots', 'index,follow,max-image-preview:large')
     const baseUrl = 'https://calcrekha.pages.dev'
-    const canonicalUrl = baseUrl + location.pathname
+    const canonicalPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/u, '') + '/'
+    const canonicalUrl = baseUrl + canonicalPath
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel','canonical'); document.head.appendChild(canonical) }
     canonical.setAttribute('href', canonicalUrl)
@@ -142,7 +143,7 @@ const cardIcon=(slug:string)=>{
 function Home() {
  const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter(Boolean) as typeof calculators
  return <>
-  <Seo title="Calcrekha | Calculate Smarter" description="Free calculators for finance, maths, education, business and everyday decisions. Fast, clear and easy to use."/>
+  <Seo title="Calcrekha | Free Online Calculators" description="Free online calculators for maths, finance, education, business and everyday life. Calculate percentages, loans, savings, conversions and more with Calcrekha."/>
   <main className="home-page">
    <section className="hero">
     <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>

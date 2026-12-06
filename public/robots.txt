@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://calcurekha.pages.dev/sitemap.xml
+Sitemap: https://calcrekha.pages.dev/sitemap.xml

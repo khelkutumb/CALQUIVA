@@ -1,7 +1,7 @@
-# CALCUREKHA Design System
+# CALCREKHA Design System
 
 ## Product direction
-CALCUREKHA is a task-first calculator platform. The visual language is editorial, precise and monochrome: white and paper-grey surfaces, black ink, clear borders, restrained depth and purposeful motion. Light mode is the default; dark mode follows the same semantic roles.
+CALCREKHA is a task-first calculator platform. The visual language is editorial, precise and monochrome: white and paper-grey surfaces, black ink, clear borders, restrained depth and purposeful motion. Light mode is the default; dark mode follows the same semantic roles.
 
 ## Home architecture
 - Compact hero with a live percentage example.
@@ -14,7 +14,7 @@ CALCUREKHA is a task-first calculator platform. The visual language is editorial
 - **Everyday & study:** percentage, discount, average, ratio, marks percentage and attendance.
 - **Money & business:** EMI, SIP, GST, compound interest, profit margin and break-even.
 - These are discovery shortcuts; every other calculator remains available through search and category filters.
-- Both collections use the existing CALCUREKHA card, typography, border, spacing and hover language. They are not separate themes.
+- Both collections use the existing CALCREKHA card, typography, border, spacing and hover language. They are not separate themes.
 
 ## Visual tokens
 - Page: `#f2f2f2`; cards: `#ffffff`; ink: `#111111`; muted: `#555555`; borders: `#d8d8d8`.

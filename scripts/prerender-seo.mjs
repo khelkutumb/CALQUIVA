@@ -34,11 +34,17 @@ for (const path of paths) {
   if (calculatorMatch) {
     const calculator = calculators.get(calculatorMatch[1]);
     if (!calculator) throw new Error("Sitemap calculator route has no calculator definition: " + path);
+    const title = calculator.title + " | Calcrekha";
+    const descriptionBase = calculator.description + " Use the free calculator and review its formula.";
+    const description = descriptionBase.length <= 155
+      ? descriptionBase
+      : descriptionBase.slice(0, 152).replace(/\\s+\\S*$/u, "") + "…";
     page = {
-      title: calculator.title + " | Free Online Calculator | Calcrekha",
-      description: calculator.description + " See the formula, understand the assumptions and calculate instantly with Calcrekha.",
+      title,
+      description,
       heading: calculator.title,
-      body: calculator.description + " Formula: " + calculator.formula + ". Enter your values in the interactive calculator to calculate a result. Review the inputs and assumptions before using the result."
+      body: calculator.description + " Formula: " + calculator.formula + ". Enter the values requested by the calculator, calculate the result and review the assumptions before using it.",
+      calculator
     };
   }
   if (!page) throw new Error("Sitemap route has no matching page metadata: " + path);
@@ -55,7 +61,19 @@ for (const path of paths) {
   html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/u, '<meta name="twitter:description" content="' + escapeHtml(page.description) + '" />');
   html = setTag(html, /<meta name="robots" content="[^"]*"\s*\/>/u, '<meta name="robots" content="index,follow,max-image-preview:large" />');
   const structured = { "@context": "https://schema.org", "@type": calculatorMatch ? "SoftwareApplication" : "WebPage", name: page.title, description: page.description, url, publisher: { "@type": "Organization", name: "Calcrekha" }, isPartOf: { "@type": "WebSite", name: "Calcrekha", url: origin + "/" }, ...(calculatorMatch ? { applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } } : {}) };
-  const fallback = '<main class="seo-prerender-fallback"><h1>' + escapeHtml(page.heading) + '</h1><p>' + escapeHtml(page.body) + '</p><p><a href="/calculators">Browse all calculators</a> · <a href="/about">About Calcrekha</a> · <a href="/contact">Contact</a></p></main>';
+  const relatedCalculators = page.calculator
+    ? [...calculators.values()].filter((item) => item.slug !== page.calculator.slug && item.category === page.calculator.category).slice(0, 6)
+    : [];
+  const relatedLinks = relatedCalculators.map((item) => '<li><a href="/calculator/' + escapeHtml(item.slug) + '/">' + escapeHtml(item.title) + '</a></li>').join("");
+  const fallback = page.calculator
+    ? '<main class="seo-prerender-fallback"><h1>' + escapeHtml(page.heading) + '</h1>' +
+      '<p>' + escapeHtml(page.calculator.description) + '</p>' +
+      '<section><h2>What this calculator does</h2><p>This free online ' + escapeHtml(page.calculator.title.toLowerCase()) + ' helps you work through ' + escapeHtml(page.calculator.description.charAt(0).toLowerCase() + page.calculator.description.slice(1)) + ' The result is calculated from the values you enter in the calculator.</p></section>' +
+      '<section><h2>How to use the calculator</h2><ol><li>Read the input labels and enter the values requested by the calculator.</li><li>Check that the values and units match the information you want to calculate.</li><li>Run the calculation and review the displayed result.</li><li>Use the formula and explanation below to understand how the result was produced.</li></ol></section>' +
+      '<section><h2>Formula used</h2><p>' + escapeHtml(page.calculator.formula) + '</p><p>The formula is shown here so you can check the calculation method. Results depend on the inputs and assumptions used; review them before relying on a result.</p></section>' +
+      '<section><h2>When to use this calculator</h2><p>Use this tool when you need a quick calculation related to ' + escapeHtml(page.calculator.category.toLowerCase()) + '. It is designed for general information and learning. For decisions that require professional judgement, verify the result with an appropriate qualified source.</p></section>' +
+      '<nav aria-label="Related calculators"><h2>Related calculators</h2><ul>' + relatedLinks + '</ul><p><a href="/calculators/">Browse all calculators</a> · <a href="/about/">About Calcrekha</a> · <a href="/contact/">Contact</a></p></nav></main>'
+    : '<main class="seo-prerender-fallback"><h1>' + escapeHtml(page.heading) + '</h1><p>' + escapeHtml(page.body) + '</p><p><a href="/calculators/">Browse all calculators</a> · <a href="/about/">About Calcrekha</a> · <a href="/contact/">Contact</a></p></main>';
   html = html.replace('id="root"></div>', 'id="root">' + fallback + '</div>');
   html = html.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(structured) + "</script>\n</head>");
   const output = path === "/" ? "dist/index.html" : join("dist", canonicalPath(path).slice(1), "index.html");

@@ -1,6 +1,14 @@
 export async function onRequest(context) {
+  const requestUrl = new URL(context.request.url);
+
+  // Keep the previous Pages hostname alive only as a permanent redirect.
+  if (requestUrl.hostname === "calcurekha.pages.dev") {
+    const destination = new URL(requestUrl.pathname + requestUrl.search, "https://calcrekha.pages.dev");
+    return Response.redirect(destination.toString(), 301);
+  }
+
   const response = await context.next();
-  const pathname = new URL(context.request.url).pathname;
+  const pathname = requestUrl.pathname;
 
   if (pathname !== "/sitemap.xml" && pathname !== "/robots.txt") {
     return response;

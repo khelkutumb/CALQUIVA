@@ -49,8 +49,12 @@ for (const path of paths) {
   html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/>/u, '<link rel="canonical" href="' + escapeHtml(url) + '" />');
   html = setTag(html, /<meta property="og:title" content="[^"]*"\s*\/>/u, '<meta property="og:title" content="' + escapeHtml(page.title) + '" />');
   html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/>/u, '<meta property="og:description" content="' + escapeHtml(page.description) + '" />');
+  html = setTag(html, /<meta property="og:site_name" content="[^"]*"\s*\/>/u, '<meta property="og:site_name" content="Calcrekha" />');
+  html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/>/u, '<meta property="og:url" content="' + escapeHtml(url) + '" />');
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*"\s*\/>/u, '<meta name="twitter:title" content="' + escapeHtml(page.title) + '" />');
+  html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/u, '<meta name="twitter:description" content="' + escapeHtml(page.description) + '" />');
   html = setTag(html, /<meta name="robots" content="[^"]*"\s*\/>/u, '<meta name="robots" content="index,follow,max-image-preview:large" />');
-  const structured = { "@context": "https://schema.org", "@type": calculatorMatch ? "SoftwareApplication" : "WebPage", name: page.title, description: page.description, url, ...(calculatorMatch ? { applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } } : {}) };
+  const structured = { "@context": "https://schema.org", "@type": calculatorMatch ? "SoftwareApplication" : "WebPage", name: page.title, description: page.description, url, publisher: { "@type": "Organization", name: "Calcrekha" }, isPartOf: { "@type": "WebSite", name: "Calcrekha", url: origin + "/" }, ...(calculatorMatch ? { applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } } : {}) };
   const fallback = '<main class="seo-prerender-fallback"><h1>' + escapeHtml(page.heading) + '</h1><p>' + escapeHtml(page.body) + '</p><p><a href="/calculators">Browse all calculators</a> · <a href="/about">About Calcrekha</a> · <a href="/contact">Contact</a></p></main>';
   html = html.replace('id="root"></div>', 'id="root">' + fallback + '</div>');
   html = html.replace("</head>", '<script type="application/ld+json">' + JSON.stringify(structured) + "</script>\n</head>");

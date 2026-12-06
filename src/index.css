@@ -1373,3 +1373,23 @@ svg{color:inherit}
 .ad-leaderboard>div{width:min(728px,100%);min-height:90px;display:flex;justify-content:center;overflow:hidden}
 .ad-leaderboard iframe{max-width:100%}
 @media(max-width:767px){.ad-leaderboard{display:none}.ad-slot{margin:20px auto}.ad-native{padding:8px 0}}
+
+
+/* Responsive Adsterra placements */
+.ad-iframe-ad>div{display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden}
+.ad-iframe-ad iframe{max-width:100%;border:0}
+.ad-banner-leaderboard>div{width:min(728px,100%);min-height:90px}
+.ad-banner-468x60>div{width:min(468px,100%);min-height:60px}
+.ad-banner-160x300>div{width:160px;min-height:300px}
+.ad-banner-160x600{max-width:180px;margin:18px auto}
+.ad-banner-160x600>div{width:160px;min-height:600px}
+.ad-banner-320x50>div{width:min(320px,100%);min-height:50px}
+.ad-banner-300x250>div{width:min(300px,100%);min-height:250px}
+.footer-sponsored-link{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1024px){.ad-banner-160x600{display:none}}
+@media(max-width:767px){
+  .ad-banner-leaderboard{display:none}
+  .ad-banner-468x60,.ad-banner-300x250{max-width:100%;padding-inline:8px}
+  .ad-banner-160x300{margin:18px auto}
+  .ad-banner-320x50{margin:16px auto}
+}

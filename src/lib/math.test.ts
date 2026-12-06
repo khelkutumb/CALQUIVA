@@ -7,7 +7,7 @@ const run = (slug:string, values:Record<string,number>) => {
   return calculate(definition,values)
 }
 
-describe('CALQUIVA calculator catalogue',()=>{
+describe('CALCREKHA calculator catalogue',()=>{
   it('has unique slugs',()=>{
     const slugs=calculators.map(c=>c.slug)
     expect(new Set(slugs).size).toBe(slugs.length)

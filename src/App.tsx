@@ -49,7 +49,16 @@ function IframeAd({ adKey, height, width, placement }: { adKey: string; height: 
 }
 
 function LeaderboardAd() {
-  return <IframeAd adKey="f7eb31cab8b8104b07196ebfbef32e31" height={90} width={728} placement="leaderboard" />
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)')
+    const update = () => setMobile(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  return mobile
+    ? <IframeAd adKey="dd46e65cecb7465c186af350b58286bf" height={50} width={320} placement="leaderboard-mobile" />
+    : <IframeAd adKey="f7eb31cab8b8104b07196ebfbef32e31" height={90} width={728} placement="leaderboard" />
 }
 
 function Seo({ title, description }: { title: string; description: string }) {

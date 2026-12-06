@@ -7,8 +7,8 @@ A fast, accurate, accessible calculator platform built with React, TypeScript, V
 - India-first presentation with INR examples and an India-relevant GST calculator. Currency selection and broader international tax support are not implemented yet.
 - Each calculator has a dedicated route with a formula explanation, validation, examples in the interface and common FAQs.
 - Supabase is optional and reserved for account features. Calcrekha database objects live in the dedicated `calcrekha` schema in the shared Supabase project. The initial tables are `calcrekha.calcrekha_users` and `calcrekha.calcrekha_profiles`, each protected by row-level security and user-ownership policies. Do not create Calcrekha tables in `public` or modify other products' tables.
-- The Cloudflare Pages production project is `calcrekha` and its canonical hostname is https://calcrekha.pages.dev. The old Calcurekha hostname is retained only as a legacy redirect during the hostname migration. Cloudflare R2 is reserved for Calcrekha assets.
-- The active database namespace is `calcrekha`; the legacy `calquiva` compatibility schema has been removed. Historical migration files remain unchanged to preserve migration history.
+- The Cloudflare Pages production project is `calcrekha` and its canonical hostname is https://calcrekha.pages.dev. The previous Pages hostname is retained only as a permanent redirect to the canonical hostname. Cloudflare R2 is reserved for Calcrekha assets.
+- The active database namespace is `calcrekha`; the earlier compatibility schema has been removed. Historical migration files remain unchanged to preserve migration history.
 
 ## Development
 ```sh

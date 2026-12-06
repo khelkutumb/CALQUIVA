@@ -1,4 +1,4 @@
-# Calcurekha
+# Calcrekha
 
 A fast, accurate, accessible calculator platform built with React, TypeScript, Vite and custom CSS.
 
@@ -6,9 +6,9 @@ A fast, accurate, accessible calculator platform built with React, TypeScript, V
 - Calculations run locally in the browser; no account is required to use calculators.
 - India-first presentation with INR examples and an India-relevant GST calculator. Currency selection and broader international tax support are not implemented yet.
 - Each calculator has a dedicated route with a formula explanation, validation, examples in the interface and common FAQs.
-- Supabase is optional and reserved for account features. Calcurekha database objects live in the dedicated `calcurekha` schema in the shared Supabase project. The initial tables are `calcurekha.calcurekha_users` and `calcurekha.calcurekha_profiles`, each protected by row-level security and user-ownership policies. Do not create Calcurekha tables in `public` or modify other products' tables.
-- Cloudflare Pages hosts the application at https://calcurekha.pages.dev. Cloudflare R2 is reserved for Calcurekha assets.
-- The active database namespace is `calcurekha`; the legacy `calquiva` compatibility schema has been removed. Historical migration files remain unchanged to preserve migration history.
+- Supabase is optional and reserved for account features. Calcrekha database objects live in the dedicated `calcrekha` schema in the shared Supabase project. The initial tables are `calcrekha.calcrekha_users` and `calcrekha.calcrekha_profiles`, each protected by row-level security and user-ownership policies. Do not create Calcrekha tables in `public` or modify other products' tables.
+- The Cloudflare Pages project is `calcrekha`. Its existing assigned hostname remains https://calcurekha.pages.dev because Pages keeps the original `pages.dev` subdomain after a project rename. Cloudflare R2 is reserved for Calcrekha assets.
+- The active database namespace is `calcrekha`; the legacy `calquiva` compatibility schema has been removed. Historical migration files remain unchanged to preserve migration history.
 
 ## Development
 ```sh

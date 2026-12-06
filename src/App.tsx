@@ -142,7 +142,7 @@ const cardIcon=(slug:string)=>{
 function Home() {
  const popular=popularSlugs.map(slug=>calculators.find(c=>c.slug===slug)).filter(Boolean) as typeof calculators
  return <>
-  <Seo title="Calcrekha | Calculate Smarter" description="Free calculators for finance, maths, education, business and everyday decisions. Fast, clear and easy to use."/>
+  <Seo title="Calcrekha | Free Online Calculators" description="Free online calculators for maths, finance, education, business and everyday life. Calculate percentages, loans, savings, conversions and more with Calcrekha."/>
   <main className="home-page">
    <section className="hero">
     <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>

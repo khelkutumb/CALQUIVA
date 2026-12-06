@@ -36,11 +36,11 @@ function LeaderboardAd() {
     const script = document.createElement('script')
     script.setAttribute('data-cfasync', 'false')
     script.src = 'https://bauval.org/22/f7eb31cab8b8104b07196ebfbef32e31'
-    const host = document.getElementById('calcurekha-leaderboard-ad')\n    if (host && !host.dataset.loaded) { host.dataset.loaded = 'true'; host.parentElement?.insertBefore(script, host) }
+    const host = document.getElementById('calcrekha-leaderboard-ad')\n    if (host && !host.dataset.loaded) { host.dataset.loaded = 'true'; host.parentElement?.insertBefore(script, host) }
   }, [])
   return <aside className="ad-slot ad-leaderboard" aria-label="Advertisement">
     <span className="ad-disclosure">Advertisement</span>
-    <div id="calcurekha-leaderboard-ad" />
+    <div id="calcrekha-leaderboard-ad" />
   </aside>
 }
 
@@ -74,7 +74,7 @@ function Seo({ title, description }: { title: string; description: string }) {
     setMeta('twitter:card','summary')
     setMeta('twitter:title',title)
     setMeta('twitter:description',description)
-    const schemaId = 'calcurekha-page-schema'
+    const schemaId = 'calcrekha-page-schema'
     document.getElementById(schemaId)?.remove()
     const schema = document.createElement('script')
     schema.id = schemaId
@@ -88,12 +88,12 @@ function Seo({ title, description }: { title: string; description: string }) {
 }
 
 function Header() {
-  const [dark,setDark] = useState(() => (localStorage.getItem('calcurekha-theme') ?? localStorage.getItem('calquiva-theme')) !== 'light')
+  const [dark,setDark] = useState(() => (localStorage.getItem('calcrekha-theme') ?? localStorage.getItem('calcurekha-theme') ?? localStorage.getItem('calquiva-theme')) !== 'light')
   const [open,setOpen] = useState(false)
   const [search,setSearch] = useState('')
   const location=useLocation()
-  useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calcurekha-theme',dark?'dark':'light') },[dark])
-  const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calcurekha-search',{detail:value}))}
+  useEffect(() => { document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('calcrekha-theme',dark?'dark':'light') },[dark])
+  const updateSearch=(value:string)=>{setSearch(value);window.dispatchEvent(new CustomEvent('calcrekha-search',{detail:value}))}
   const navClass=(path:string)=>location.pathname===path?'active':''
   return <header className="site-header">
     <Link to="/" className="brand" aria-label="Calcrekha home"><span className="brand-symbol"><Calculator size={20} strokeWidth={2.4} aria-hidden="true" /></span><span>Calcrekha</span></Link>

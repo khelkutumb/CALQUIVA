@@ -1,4 +1,4 @@
-name: Calcurekha CI
+name: Calcrekha CI
 
 on:
   push:

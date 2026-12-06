@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender-seo.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-seo.mjs && node scripts/generate-brand-icons.cjs",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run"
   },
